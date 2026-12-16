@@ -57,3 +57,26 @@ tg-scene.still,tg-scene.still.wide{aspect-ratio:auto;background:none}
  .story .impact b{grid-column:2;grid-row:2;text-align:right}
  .story .impact{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.split{padding:12px;border:1px solid #45767a;border-radius:12px;margin:12px 0;background:#0a1d2c}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-size:15px}
+.twins em{font-style:normal}
+.split button{font-size:14px;padding:9px;margin-top:8px}
+nav{flex-wrap:wrap}
+dialog.arc{padding:16px;width:min(94vw,480px);max-height:94dvh;background:linear-gradient(150deg,#102942,#050c18 75%);overflow:auto}
+.arc h2{font:normal 32px Georgia;margin:6px 0}
+.arc p{color:#c0d0e0;font-size:16px}
+.arc .row{gap:6px}
+.arc .row button{padding:8px 11px}
+.cab{display:block;width:100%;text-align:left;margin:12px 0;padding:17px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 90% 60%,#24505f,transparent 55%),#091528}
+.cab svg{float:right;width:28%;max-width:92px}
+.cab b{display:block;font:26px Georgia;color:#fff;margin:6px 0}
+.arc a{color:var(--teal);display:inline-block;padding:10px 8px}
+.arc canvas,.power{width:min(100%,49dvh);display:block;aspect-ratio:1;margin:12px auto;touch-action:manipulation}
+.power{display:grid;gap:4px}
+.power button{padding:0;aspect-ratio:1;border-radius:8px;display:grid;place-items:center}
+.power svg{width:100%;height:100%}
+.power .lit{background:#0d3640;border-color:#387578}
+.power .lit svg{filter:drop-shadow(0 0 4px #58ffda88)}
+.arc .gold{margin:6px 0}
+.arc #readout{font:16px monospace;color:var(--gold);text-align:center}
+@media(max-width:420px){nav{width:100%;gap:3px}header nav button{padding:8px 6px}}
