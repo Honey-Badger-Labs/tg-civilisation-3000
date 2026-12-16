@@ -7,3 +7,4 @@ done
 cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js dist/council.js dist/cinema.js finale-test.cjs | node
 (echo 'const matchMedia=()=>({}),customElements={define(){}},HTMLElement=class{};'; cat dist/stories.js dist/motion.js motion-test.cjs) | node
 cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js dist/council.js dist/timeline.js dist/arcade.js timeline-test.cjs | node
+cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js dist/council.js dist/timeline.js dist/futures.js future-test.cjs | node

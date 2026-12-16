@@ -65,7 +65,7 @@ function replayTo(state,t){
   const i=tracks.findIndex((_,j)=>project(n,j)===item.build)
   const k=event(n).slice(2).findIndex(x=>x.split('|')[0]===item.choice)
   if(i<0||k<0)throw Error('Unrecognised decision')
-  n=simulate(n,i,k,item.signed??-1,item.host??null,item.focus??null,item.flight??null)
+  n.envoy=item.ally??null;n=simulate(n,i,k,item.signed??-1,item.host??null,item.focus??null,item.flight??null)
  }
  return n
 }

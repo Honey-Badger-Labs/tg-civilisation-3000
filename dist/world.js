@@ -41,16 +41,18 @@ function event(s){
 function change(str){return str.split('|')[1].replace('−','-').split(',').map(Number)}
 function drain(s){return s.v.map((v,i)=>-5-Math.floor(s.t/8)-(s.hard?1:0)+Math.floor((s.l[i]+1)/2)-(s.v[(i+3)%4]<25?3:0))}
 function simulate(s,p,c,bid=-1,h=null,f=null,flight=null){
+ const treaty=stateOffer(s)
  const ship=flight?freight(s,flight):null
  const rd=f===null?null:discovery(s,f,h)
  const regional=h===null?[0,0,0,0]:benefits(s,p,h)
  let {trust,delta,pact,note,signed,verdict}=deal(s,p,c,bid)
  let e=event(s),d=drain(s),a=c<0?[0,0,0,0]:change(e[2+c]),l=s.l.slice()
- let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
+ let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+(treaty?.delta[i]||0)+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
  const data=h===null?{}:economy(s,p,h,v)
  if(p<0||c<0)return {v,...data}
  let entry={signed,verdict,note,year:2050+s.t*50,title:e[0],choice:e[c+2].split('|')[0],build:project(s,p),v}
  if(f!==null)entry.sources=[a,boosts[p],d,delta,regional,rd.bonus,ship?.delta||[0,0,0,0]]
+ if(treaty){entry.ally=s.envoy;entry.sources?.push(treaty.delta)}
  if(h!==null)Object.assign(entry,{host:h,...data})
  if(rd){
   data.science=rd.science
@@ -61,7 +63,7 @@ function simulate(s,p,c,bid=-1,h=null,f=null,flight=null){
   if(flight)entry.flight=flight
   entry.orbit=data.orbit={loads,free:free||entry.choice==='Recognise Mars'}
  }
- l[p]=Math.min(5,l[p]+1);return {...s,...data,pact,trust,t:s.t+1,v,l,log:s.log.concat(entry)}
+ l[p]=Math.min(5,l[p]+1);return {...s,...data,envoy:null,pact,trust,t:s.t+1,v,l,log:s.log.concat(entry)}
 }
 function end(s){return Math.min(...s.v)<=0||s.t===20}
 function project(s,p){return projects[p][s.l[p]]||['Restore habitats','Fund public care','Renew the charter','Expand the fleet'][p]}
@@ -96,3 +98,35 @@ function dispatch(last){if(last.hearing>=0)return last.title+' · '+last.choice
  if(j>=0)return headlines[i][j]
  let k=event({...s,t:i}).slice(2).findIndex(x=>x.split('|')[0]===last.choice)
  return special[i]?.[k]||last.choice}
+
+// The Tidal League and the Sun Fleet remember which offers Earth backed.
+const embassies=[
+ ['A harbour in the sky','The Tidal League has a floating hospital. The Sun Fleet has a lift to orbit. Both want the last berth.',
+ ['Moor the hospital',[0,9,2,-5],'An orderly wheels the first patient down the gangway. Two hundred kilometres overhead, an empty lift goes up.'],
+ ['Anchor the lift',[-3,0,-2,10],'The journey takes nine minutes. Below the launch tower, the hospital waits at sea.']],
+ ['The price of rain','The League wants to seed rain over the salt flats. The Fleet needs clear skies for its mirrors.',
+ ['Bring the rain',[10,0,0,-5],'For the first time in a century, the children of the flats learn the word puddle.'],
+ ['Keep the skies clear',[-5,3,0,8],'At midnight the bakery starts its third shift. Outside, salt blows against the glass.']],
+ ['A passport for the tide','League children born at sea have no papers. The Fleet offers citizenship in exchange for ten years of service.',
+ ['Give them Earth papers',[0,-4,10,0],'A girl signs her own name at the border. The officer presses the stamp into her hand.'],
+ ['Take the Fleet offer',[0,7,-5,4],'Twenty cadets leave on the morning shuttle. One presses a wet hand to the glass until the sea disappears.']],
+ ['The last crossing','A solar storm is coming. The League can shelter the mainland. The Fleet can shield the stations.',
+ ['Open the sea gates',[3,8,0,-5],'Whole streets sleep in the hulls. Above them, the station lights go out one by one.'],
+ ['Raise the orbital shield',[0,-5,3,9],'The stations flare green. On the coast, neighbours pass candles from balcony to balcony.']]
+]
+function embassy(state){
+ if(state.t%5!==1)return null
+ const [title,intro,...offers]=embassies[Math.floor(state.t/5)]
+ return {title,intro,offers:offers.map(([label,base,story],i)=>{
+  const loyal=state.log.filter(x=>x.ally===i).length
+  const delta=base.slice();delta[2]+=2*loyal
+  return {label,story,delta,loyal}
+ })}
+}
+function leagueEnd(state){
+ const tally=[0,1].map(i=>state.log.filter(x=>x.ally===i).length)
+ if(!Math.max(...tally))return ''
+ return tally[0]===tally[1]?' The League and the Fleet sign their first joint charter on the deck of a hospital ship.':tally[0]>tally[1]?' The League moves its assembly ashore. Its new chamber rises and falls with the tide.':' The Fleet gives Earth a seat on its bridge. The first captain elected there grew up at sea.'
+}
+
+function stateOffer(state){return state.envoy==null?null:embassy(state)?.offers[state.envoy]}
