@@ -1,12 +1,12 @@
 function cabinet(title,body){
  stopYears()
- dlg.className='arc'
- dlg.innerHTML='<div class=row>'+(title?'<button onclick="arcade()">Arcade</button>':'<small>Tomorrow Gazette</small>')+'<button onclick="dlg.close()">Back to Earth</button></div><h2>'+(title||'The Arcade')+'</h2>'+body
+ dlg.onkeydown=null;dlg.className='arc'
+ dlg.innerHTML='<div class=row>'+(title?'<button onclick="arcade()">Arcade</button>':'<small>Tomorrow Gazette</small>')+audioSwitch()+'<button onclick="dlg.close()">Back to Earth</button></div><h2>'+(title||'The Arcade')+'</h2>'+body
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
 }
 function arcade(){
- cabinet('','<button class=cab onclick="orbitRun()"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#83ece8"/><circle cx="50" cy="50" r="31" stroke="#83ece8" fill="none"/><circle cx="50" cy="50" r="21" fill="#198ea4"/><path d="M29 50Q36 22 66 38L47 44L54 56L38 60Z" fill="#94ecba"/><circle cx="94" cy="50" r="6" fill="#ffcf7d"/></svg><small>Reflex · One tap</small><b>Orbit Rescue</b>Catch the escape pods.</button><button class=cab onclick="powerGrid()"><svg viewBox="0 0 100 100" fill="none" stroke="#72efcf" stroke-width="7"><path d="M10 10H50V90H90M50 50H90V10M10 90V50H50"/><circle cx="50" cy="50" r="11" fill="#ffca72"/></svg><small>Puzzle · Three districts</small><b>Blackout</b>Bring the city back online.</button><small>More from the shelf</small><br><a href="https://tg-the-last-editor-2089.peppylace32.chatgpt.site" target="_blank" rel="noopener">The Last Editor</a><a href="https://tg-signal-drift-2089.peppylace32.chatgpt.site" target="_blank" rel="noopener">Signal Drift</a>')
+ cabinet('',premieres()+'<button class=cab onclick="orbitRun()"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#83ece8"/><circle cx="50" cy="50" r="31" stroke="#83ece8" fill="none"/><circle cx="50" cy="50" r="21" fill="#198ea4"/><path d="M29 50Q36 22 66 38L47 44L54 56L38 60Z" fill="#94ecba"/><circle cx="94" cy="50" r="6" fill="#ffcf7d"/></svg><small>Reflex · One tap</small><b>Orbit Rescue</b>Catch the escape pods.</button><button class=cab onclick="powerGrid()"><svg viewBox="0 0 100 100" fill="none" stroke="#72efcf" stroke-width="7"><path d="M10 10H50V90H90M50 50H90V10M10 90V50H50"/><circle cx="50" cy="50" r="11" fill="#ffca72"/></svg><small>Puzzle · Three districts</small><b>Blackout</b>Bring the city back online.</button><small>More from the shelf</small><br><a href="https://tg-the-last-editor-2089.peppylace32.chatgpt.site" target="_blank" rel="noopener">The Last Editor</a><a href="https://tg-signal-drift-2089.peppylace32.chatgpt.site" target="_blank" rel="noopener">Signal Drift</a>')
 }
 function high(key,value,lower=false){
  try{let old=+localStorage[key]||0;if(value&&(!old||(lower?value<old:value>old)))localStorage[key]=value;return +localStorage[key]||0}catch{return value}
