@@ -137,7 +137,3 @@ function summit(){
  }).join('')+(done?'':'<div class="row offer">'+cost(benefits(s,p,-1))+'<button onclick="chooseHost(-1)">Share project</button></div>')+'<details><summary>How the economy works</summary><p>Figures are fictional. The arrows show your current plan. Each offer shows the net effect if you pick that host.</p><p>A host earns 12 relations. Rivals lose 5, or 10 when their speciality goes elsewhere. A shared project adds 5 for all. Low Unity costs everyone 3 more.</p><p>Below 30 relations, a nation boycotts the next turn, costing 3 Unity unless selected. At 70 or more, it adds one extra point as host. Output of 150 adds two more.</p><p>Power, stability and contracts drive output. At 680 total output, Welfare gains 2. Above 8.5 billion people, the Biosphere loses 2. These effects start the following turn. Migration follows output per person and relations.</p></details>')
 }
 
-if(location.hash==="#arcade")arcade();if(location.hash==="#orbit")orbitRun();if(location.hash==="#grid")powerGrid()
-if(location.hash==='#quantum')quantum()
-if(location.hash==='#council')assembly()
-if(location.hash==='#dot')timeLost()
