@@ -1,9 +1,9 @@
 const $=q=>document.querySelector(q),dlg=$('dialog'),colors=['#82dc94','#ff9d88','#a3b5ff','#ffd17b']
-let focus=0,host=-1,bid=-1,s=newGame(),p=-1,c=-1,records=[],sound=false,audio
-try{({s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage.civ3000)||{s,p,c,records})}catch{}
+let original=null,focus=0,host=-1,bid=-1,s=newGame(),p=-1,c=-1,records=[],sound=false,audio
+try{({original=null,s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage.civ3000)||{s,p,c,records})}catch{}
 const icons=['M20 3C18 7 2 2 4 15Q7 23 16 18Q22 14 20 3ZM3 21L15 10','M12 21L4 13C-3 5 8 0 12 7C16 0 27 5 20 13Z','M5 20L12 5L19 20ZM9 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M2 19h6 M16 19h6','M14 2L4 14H11L10 22L20 9H13Z']
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="'+colors[i]+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+icons[i]+'"/></svg>'}
-function save(){try{localStorage.civ3000=JSON.stringify({s,p,c,records,cargo,focus,host,bid})}catch{}}
+function save(){try{localStorage.civ3000=JSON.stringify({original,s,p,c,records,cargo,focus,host,bid})}catch{}}
 function tone(f,t=0){if(!sound)return;let o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+t;o.connect(g);g.connect(audio.destination);o.frequency.value=f;g.gain.setValueAtTime(.08,start);g.gain.exponentialRampToValueAtTime(.0001,start+.8);o.start(start);o.stop(start+.8)}
 function sign(v){return v>0?'+'+v:String(v)}
 function cost(d){return '<span class=cost>'+d.map((v,i)=>v?'<span title="'+names[i]+' '+sign(v)+'" aria-label="'+names[i]+' '+sign(v)+'" class="'+(v<0?'bad':'good')+'">'+icon(i)+sign(v)+'</span>':'').join('')+'</span>'}
@@ -17,7 +17,7 @@ function forecast(){
  $('#go').textContent=p<0&&c<0?'Choose a response and a project':p<0?'Choose a project':c<0?'Choose a response':'Advance to '+(2050+s.t*50)
 }
 function render(){
- resetTimeline()
+ resetTimeline();compareTime()
  if(!end(s))focus=nextFocus(s,focus)
  let t=s.t,year=2000+t*50,finished=end(s)
  $('#year').innerHTML='<small>Earth • Sol system</small><h1>'+year+'</h1>'
@@ -72,7 +72,7 @@ function details(){
 function tree(){pop('Tech tree',tracks.map((x,i)=>'<div class=entry><div class=row><b>'+x+'</b>'+cost(boosts[i])+'</div><p>'+projects[i].map((a,k)=>k<s.l[i]?'<span class=good>✓ '+a+'</span>':a).join(' › ')+'</p><span class=muted>Levels 1, 3 and 5 reduce '+names[i].toLowerCase()+' costs. At level 5, funding repeats the immediate effect.</span></div>').join('')+'<h2>Distinctions</h2><p>Reach 3000 with the following goals. Each earns 100 extra points.</p>'+[...badges,'United Earth','Shared prosperity','First contact'].map((x,i)=>'<p>'+(records.includes(x)?'★ ':'◇ ')+x+' · '+(i===7?'Complete the Cosmos programme':i===6?'Every nation at 180+ output':i===5?'Every nation at 70+ relations':i===4?'Every system at 65+':tracks[i]+' level 5 and '+names[i]+' at 80+')+'</p>').join(''))}
 function journal(){pop('Chronicle','<button onclick="gallery()">Explore animated scenes</button>'+(s.log.length?chart()+[...s.log].reverse().map(k=>'<div class=entry><small>'+k.year+'</small><h3>'+k.title+'</h3><button onclick="report('+((k.year-2050)/50)+',true)">Replay scene</button><p>'+k.choice+' · '+k.build+'</p>'+(k.found>=0?'<p><em>'+labs[k.found][0]+'</em> · '+labs[k.found][4]+'</p>':k.focus>=0?'<p class=muted>'+areas[k.focus]+' +'+k.gain+'</p>':'')+(k.note?'<p class=good>'+k.note+'</p>':'')+(k.nations?'<p>'+hostName(k.host)+' · '+billions(k.nations)+' · Output '+sumCol(k.nations,1)+'<br>'+route(k.flow)+'</p>':'')+k.v.map((x,i)=>icon(i)+' '+x).join(' &nbsp; ')+'</div>').join(''):'<p>Vera will file the first dispatch when you advance to 2050.</p>'))}
 function settings(){pop('Game options','<p><button onclick="toggleScenes(this)">'+(quick?'Enable illustrated scenes':'Skip illustrated scenes')+'</button></p><button onclick="audio??=new AudioContext();audio.resume();sound=!sound;tone(440);this.textContent=sound?\'Sound on\':\'Sound off\'">'+(sound?'Sound on':'Sound off')+'</button><h3>Start a new campaign</h3><p>This replaces your current timeline. Collected distinctions are kept.</p><div class=tools><button onclick="start(false)">Standard</button><button onclick="start(true)">Hard · lower reserves</button></div><hr><p><a href="https://tg-signal-drift-2089.peppylace32.chatgpt.site">Signal Drift</a> &nbsp; <a href="https://tg-the-last-editor-2089.peppylace32.chatgpt.site">The Last Editor</a></p>')}
-function start(hard){s=newGame(hard);cargo=null;focus=0;host=bid=c=p=-1;dlg.close();render();window.scrollTo(0,0)}
+function start(hard){if(original&&!confirm("Delete both timelines and start over?"))return;original=null;s=newGame(hard);cargo=null;focus=0;host=bid=c=p=-1;dlg.close();render();window.scrollTo(0,0)}
 function pause(){spin=!spin;$('#rotate').textContent=spin?'II':'▶'}
 render();if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause();requestAnimationFrame(animate)
 
@@ -136,3 +136,5 @@ function summit(){
  return '<section class=country><div class=row><b style="color:'+col+'">'+name+' · '+city+'</b><small class="'+(r<30?'bad':'good')+'">'+status+'</small></div><p class=muted>'+about+'</p><div class=numbers>'+['People (M)','Output','Relations'].map((n,j)=>'<div>'+n+'<br><b>'+rows[i][j]+(done?'':' → '+future[j])+'</b></div>').join('')+'</div>'+(done?'':'<div class="row offer">'+cost(benefits(s,p,i))+'<button class="'+(isHost?'chosen':'')+'" onclick="chooseHost('+i+')">'+(isHost?'Selected':'Host here')+'</button></div>')+'</section>'
  }).join('')+(done?'':'<div class="row offer">'+cost(benefits(s,p,-1))+'<button onclick="chooseHost(-1)">Share project</button></div>')+'<details><summary>How the economy works</summary><p>Figures are fictional. The arrows show your current plan. Each offer shows the net effect if you pick that host.</p><p>A host earns 12 relations. Rivals lose 5, or 10 when their speciality goes elsewhere. A shared project adds 5 for all. Low Unity costs everyone 3 more.</p><p>Below 30 relations, a nation boycotts the next turn, costing 3 Unity unless selected. At 70 or more, it adds one extra point as host. Output of 150 adds two more.</p><p>Power, stability and contracts drive output. At 680 total output, Welfare gains 2. Above 8.5 billion people, the Biosphere loses 2. These effects start the following turn. Migration follows output per person and relations.</p></details>')
 }
+
+if(location.hash==="#arcade")arcade();if(location.hash==="#orbit")orbitRun();if(location.hash==="#grid")powerGrid()
