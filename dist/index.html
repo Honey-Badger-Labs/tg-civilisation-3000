@@ -1,4 +1,17 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civilisation 3000 • Tomorrow Gazette</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civilisation 3000 • Tomorrow Gazette</title><script>
+function oldGame(){
+ const routes={"#arcade": "https://tg-arcade.peppylace32.chatgpt.site", "#orbit": "https://tg-orbit-rescue.peppylace32.chatgpt.site", "#grid": "https://tg-blackout.peppylace32.chatgpt.site", "#quantum": "https://tg-quantum-escape.peppylace32.chatgpt.site", "#council": "https://tg-the-council.peppylace32.chatgpt.site", "#dot": "https://tg-dot-lost-in-time.peppylace32.chatgpt.site"}
+ const dest=routes[location.hash]
+ if(!dest)return
+ let record=''
+ try{
+  let k=location.hash==='#orbit'?'tgRescue':location.hash==='#grid'?'tgGrid':null
+  if(k&&Number(localStorage[k])>0)record='#'+Number(localStorage[k])
+ }catch{}
+ location.replace(dest+'/'+record)
+}
+oldGame();addEventListener('hashchange',oldGame)
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e4edf7;background:radial-gradient(ellipse at 30% 40%,#0e253e,transparent 50%),#050c16;font:16px/1.45 system-ui;--gold:#ffce83;--teal:#74e4dc;--line:#293b50;--dim:#a7bbcf}header,nav,.row,.brand,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:17px 4vw;border-bottom:1px solid var(--line);background:#080f1af2}.brand{font:500 clamp(19px,2vw,30px) Georgia;letter-spacing:.08em;text-transform:uppercase}.brand svg{width:42px;color:var(--gold)}em{color:var(--gold);font-style:normal}
 button{color:inherit;background:#0d1928;border:1px solid #31445a;font:inherit;border-radius:9px;cursor:pointer;padding:10px 14px;touch-action:manipulation}button:hover{border-color:var(--gold)}button:focus-visible{outline:2px solid white}nav button,.tools button{font-size:14px;padding:8px 13px}main{display:grid;grid-template-columns:1.23fr 1fr;width:min(95%,1450px);margin:clamp(18px,3vh,42px) auto;gap:3vw;align-items:start}
@@ -139,7 +152,7 @@ dialog.arc{padding:16px;width:min(94vw,480px);max-height:94dvh;background:linear
 @keyframes crossPort{from{transform:translateX(-90px)}to{transform:translateX(610px)}}
 @keyframes shineIn{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
-<header><div class=brand><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-35 24 24)"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg><span>Civilisation <em>3000</em></span></div><nav><button style="color:var(--gold)" onclick="arcade()">Arcade</button><button onclick="journal()">Chronicle</button><button onclick="help()">How to play</button><button onclick="settings()" aria-label="Game options">☰</button></nav></header>
+<header><a href="https://honey-badger-labs.github.io/" style="color:inherit;text-decoration:none"><small>Tomorrow Gazette</small><div class=brand><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-35 24 24)"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg><span>Civilisation <em>3000</em></span></div></a><nav><a style="color:var(--gold);padding:7px" href="https://tg-arcade.peppylace32.chatgpt.site">Arcade</a><button onclick="journal()">Chronicle</button><button onclick="help()">How to play</button><button onclick="settings()" aria-label="Game options">☰</button></nav></header>
 <main><div id=left><div class=row><div id=year></div><div id=era></div></div><div class=rail></div>
 <div id=globe><canvas width=900 height=700 aria-label="Earth, Moon and Mars. Drag to rotate Earth."></canvas><div id=orbits></div><button id=rotate onclick="pause()" aria-label="Pause or resume globe">II</button></div>
 <div id=earthbar><button onclick="toggleHistory()" aria-expanded="false" id=historyBtn>Earth timeline</button><span id=climate></span><button onclick="nightView()" aria-pressed="false" id=lights>Night</button></div>
@@ -1061,121 +1074,6 @@ function compareTime(){
 }
 
 </script><script>
-function cabinet(title,body){
- stopYears()
- dlg.onkeydown=null;dlg.className='arc'
- dlg.innerHTML='<div class=row>'+(title?'<button onclick="arcade()">Arcade</button>':'<small>Tomorrow Gazette</small>')+audioSwitch()+'<button onclick="dlg.close()">Back to Earth</button></div><h2>'+(title||'The Arcade')+'</h2>'+body
- if(!dlg.open)dlg.showModal()
- dlg.scrollTop=0
-}
-function arcade(){
- cabinet('',premieres()+'<button class=cab onclick="orbitRun()"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#83ece8"/><circle cx="50" cy="50" r="31" stroke="#83ece8" fill="none"/><circle cx="50" cy="50" r="21" fill="#198ea4"/><path d="M29 50Q36 22 66 38L47 44L54 56L38 60Z" fill="#94ecba"/><circle cx="94" cy="50" r="6" fill="#ffcf7d"/></svg><small>Reflex · One tap</small><b>Orbit Rescue</b>Catch the escape pods.</button><button class=cab onclick="powerGrid()"><svg viewBox="0 0 100 100" fill="none" stroke="#72efcf" stroke-width="7"><path d="M10 10H50V90H90M50 50H90V10M10 90V50H50"/><circle cx="50" cy="50" r="11" fill="#ffca72"/></svg><small>Puzzle · Three districts</small><b>Blackout</b>Bring the city back online.</button><small>More from the shelf</small><br><a href="https://tg-the-last-editor-2089.peppylace32.chatgpt.site" target="_blank" rel="noopener">The Last Editor</a><a href="https://tg-signal-drift-2089.peppylace32.chatgpt.site" target="_blank" rel="noopener">Signal Drift</a>')
-}
-function high(key,value,lower=false){
- try{let old=+localStorage[key]||0;if(value&&(!old||(lower?value<old:value>old)))localStorage[key]=value;return +localStorage[key]||0}catch{return value}
-}
-function orbitRun(){
- cabinet('Orbit Rescue','<div id=readout></div><canvas width=720 height=720 aria-label="Rescue ship on two orbital lanes"></canvas><button id=jump class=gold>Launch</button><button id=hold hidden>Pause</button><p id=guide>Tap to switch rings. Meet each gold pod before it passes. Three misses end the flight.</p>')
- const canvas=dlg.querySelector('canvas'),g=canvas.getContext('2d'),btn=$('#jump'),msg=$('#readout'),hold=$('#hold')
- let lane=0,theta=-Math.PI/2,target=theta+2.8,ring=1,last=0,playing=false,done=false,miss=0,hit=0,streak=0,score=0
- const stars=Array.from({length:105},()=>[Math.random()*720,Math.random()*720,Math.random()*2+1])
- const pos=(a,r)=>[360+Math.cos(a)*r,360+Math.sin(a)*r]
- function disk(x,y,r,col){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=col;g.fill()}
- function paint(){
-  g.fillStyle='#050d1b';g.fillRect(0,0,720,720)
-  stars.forEach(v=>disk(...v,'#aacfff88'))
-  for(let r of [211,302]){g.beginPath();g.arc(360,360,r,0,Math.PI*2);g.strokeStyle='#315873';g.lineWidth=4;g.stroke()}
-  let grad=g.createRadialGradient(290,275,0,350,340,145)
-  grad.addColorStop(0,'#40cbc4');grad.addColorStop(.55,'#196891');grad.addColorStop(1,'#071123')
-  disk(360,360,134,grad)
-  g.fillStyle='white';g.textAlign='center';g.font='bold 68px monospace';g.fillText(score,360,375);g.font='26px monospace';g.fillText('×'+Math.min(5,streak+1),360,421)
-  let [x,y]=pos(target,ring?302:211)
-  disk(x,y,34,'#ffd27230');disk(x,y,20,'#ffcd76');disk(x,y,9,'#6b411c')
-  for(let i=16;i>0;i--)disk(...pos(theta-i*.022,lane?302:211),16-i,'#68ffdd88')
-  g.save();g.translate(...pos(theta,lane?302:211));g.rotate(theta);g.fillStyle='#aaffed';g.beginPath();g.moveTo(0,31);g.lineTo(-22,-20);g.lineTo(0,-11);g.lineTo(22,-20);g.fill();g.restore()
-  msg.textContent=hit+' / 20 pods · '+(3-miss)+' lives'
- }
- function frame(t){
-  if(!canvas.isConnected||!dlg.open||!playing)return
-  if(document.hidden){pauseRun();return}
-  if(last)theta+=Math.min(.06,(t-last)/1000)*(1.55+hit*.105)
-  last=t
-  if(theta>=target){
-   if(lane===ring){hit++;score+=10*Math.min(5,++streak);tone(450+streak*20)}
-   else{miss++;streak=0;tone(140)}
-   if(hit===20||miss===3){
-    done=true;playing=false;hold.hidden=true;paint()
-    msg.textContent=(hit===20?'All safe! ':'Flight over · ')+hit+' pods'
-    $('#guide').textContent='Score '+score+' · Best '+high('tgRescue',score)
-    btn.textContent='Fly again';return
-   }
-   target+=2.25+Math.random()*.95;ring=Math.random()<.5?0:1
-  }
-  paint();requestAnimationFrame(frame)
- }
- function pauseRun(){playing=false;hold.hidden=true;btn.textContent='Resume'}
- hold.onclick=pauseRun
- canvas.onclick=btn.onclick=()=>{
-  if(done)return orbitRun()
-  if(playing){lane=1-lane;paint();return}
-  playing=true;last=0;hold.hidden=false;btn.textContent='Switch ring';requestAnimationFrame(frame)
- }
- paint();btn.focus({preventScroll:true})
-}
-// N E S W are bits 1 2 4 8. A spanning tree guarantees a solution.
-function turnWire(x){return (x<<1&15)|(x>>3)}
-function neighbour(i,d,n){
- if((d===1&&i%n===n-1)||(d===3&&i%n===0))return -1
- const j=i+[-n,1,n,-1][d]
- return j<0||j>=n*n?-1:j
-}
-function wired(board,n){
- let live=new Set([Math.floor(n*n/2)])
- for(let i of live)for(let d=0;d<4;d++){
-  let j=neighbour(i,d,n)
-  if(j>=0&&(board[i]&(1<<d))&&(board[j]&(1<<((d+2)%4))))live.add(j)
- }
- return live
-}
-function district(n){
- let a=Array(n*n).fill(0),path=[0]
- while(path.length){
-  let i=path.at(-1),opts=[0,1,2,3].filter(d=>{let j=neighbour(i,d,n);return j>0&&!a[j]})
-  if(!opts.length){path.pop();continue}
-  let d=opts[Math.floor(Math.random()*opts.length)],j=neighbour(i,d,n)
-  a[i]|=1<<d;a[j]|=1<<((d+2)%4);path.push(j)
- }
- return a
-}
-function powerGrid(n=3,total=0){
- let a=district(n),moves=0,won=false
- a=a.map(x=>{for(let j=Math.floor(Math.random()*4);j;j--)x=turnWire(x);return x})
- if(wired(a,n).size===a.length)a[0]=turnWire(a[0])
- cabinet('Blackout','<div id=readout aria-live=polite></div><div class=power style="grid-template-columns:repeat('+n+',1fr)"></div><p id=guide>Tap a tile to rotate it clockwise. Connect every home to the gold generator, which also rotates.</p><button id=fresh>New layout</button>')
- const board=$('.power'),fresh=$('#fresh')
- fresh.onclick=()=>powerGrid(n,total)
- function paint(){
-  let live=wired(a,n)
-  $('#readout').textContent=live.size+'/'+a.length+' lit · '+moves+(moves===1?' turn':' turns')
-  a.forEach((v,i)=>{
-   let b=board.children[i]||board.appendChild(document.createElement('button')),on=live.has(i),source=i===Math.floor(a.length/2)
-   b.className=on?'lit':''
-   b.setAttribute('aria-label',(source?'Generator':'Home '+(i+1))+(on?' powered ':' dark ')+['north','east','south','west'].filter((_,d)=>v&(1<<d)).join(' '))
-   b.innerHTML='<svg viewBox="0 0 60 60"><path stroke="'+(on?'#72fce0':'#8396b5')+'" stroke-width="6" d="'+['M30 30V0','M30 30H60','M30 30V60','M30 30H0'].filter((_,d)=>v&(1<<d)).join(' ')+'"/><circle cx="30" cy="30" r="'+(source?12:7)+'" fill="'+(source?'#ffd17b':on?'white':'#8292ae')+'"/></svg>'
-   b.onclick=()=>{if(won||v===15)return;a[i]=turnWire(v);moves++;paint()}
-  })
-  if(live.size===a.length){
-   won=true;tone(520);tone(780,.18);fresh.className='gold'
-   let sum=moves+total
-   $('#guide').textContent=['The clinic lights up. A baby takes her first breath under the warming lamp.','The pumps restart. At the end of the line, a tap sputters into life.','Johannesburg shines again. The last train takes the night shift home.'][n-3]+(n===5?' Total '+sum+' turns · Best '+high('tgGrid',sum,true):'')
-   fresh.textContent=n===5?'Play again':'Next district'
-   fresh.onclick=()=>n===5?powerGrid():powerGrid(n+1,sum)
-  }
- }
- paint()
-}
-
-</script><script>
 function audioSwitch(){
  return '<button data-sound aria-pressed="'+sound+'" onclick="changeAudio()">'+(sound?'Sound on':'Sound off')+'</button>'
 }
@@ -1226,123 +1124,6 @@ function skyline(v,fleet){
   return '<g transform="translate('+x+' '+(123-h)+')"><path fill="#0c1c32" d="M0 0h18v'+h+'H0Z"/><path stroke="#132740" stroke-width="2" d="M9 0v-14"/>'+series(Math.floor(h/9),j=>'<path stroke="'+((j*23+i*37)%100<energy?'#ffdd9a':'#264264')+'" stroke-width="3" stroke-dasharray="4 2" d="M3 '+(6+j*9)+'h12"/>')+'</g>'
  })
  return '<svg class=pan viewBox="0 0 600 162" role="img" aria-label="Harbour skyline with lights powered by your grid"><defs><linearGradient id=horizon x2="0" y2="1"><stop stop-color="#121939"/><stop offset=".66" stop-color="'+(fleet?'#f88959':'#41c4c0')+'"/><stop offset="1" stop-color="#fde19f"/></linearGradient></defs><path fill="url(#horizon)" d="M0 0H600V130H0Z"/><circle cx="403" cy="79" r="53" fill="#ffdfac"/>'+series(42,i=>'<circle fill="white" cx="'+(i*113%600)+'" cy="'+(i*17%55)+'" r=".9"/>')+'<path fill="#242b50" d="M0 78L80 39L166 95L260 71L413 114L562 43L600 60V126H0Z"/>'+towers+'<path fill="#112e45" d="M0 123H600V162H0Z"/>'+series(35,i=>'<path stroke="#75d5d5" opacity=".48" d="M'+(i*137%590)+' '+(127+i*19%35)+'h19"/>')+series(Math.floor(bio/4),i=>'<circle cx="'+(i*47%600)+'" cy="120" r="7" fill="#17645c"/>')+'<g class=transit transform="translate(240 0)">'+(fleet?'<path fill="#e0fcff" d="M0 27l44 -12 29 10 -39 5Z"/><path stroke="#ffbd69" stroke-width="3" d="M0 26h-26"/>':'<path fill="#f8d499" d="M0 134h86l-13 10H12Z"/><path fill="white" d="M18 134v-11h40v11Z"/><path stroke="#ff695b" stroke-width="4" d="M27 129h9m-4 -5v9"/>')+'</g></svg>'
-}
-function premieres(){
- return [['quantum','Quantum Escape','Move two particles through mirrored mazes.','#8c84ff','<ellipse rx="40" ry="15"/><ellipse rx="40" ry="15" transform="rotate(60)"/><ellipse rx="40" ry="15" transform="rotate(-60)"/><circle r="6" fill="white"/>'],['assembly','The Council','Keep three factions at the table.','#fa936d','<path d="M-32 28V-10L0 -32L32 -10V28ZM-15 28V0H15V28"/><circle cy="-14" r="5"/>'],['timeLost','D.O.T. Lost in Time','Follow the echoes to bring D.O.T. home.','#48d7cb','<circle r="39" stroke-dasharray="4 6"/>'+bot()]].map(([fn,title,copy,color,art])=>'<button class=cab style="background:radial-gradient(circle at 87% 50%,'+color+'55,transparent 55%),#091528" onclick="'+fn+'()"><svg viewBox="-50 -50 100 100" stroke="'+color+'" fill="none" stroke-width="3">'+art+'</svg><b>'+title+'</b>'+copy+'</button>').join('')
-}
-function bot(){return '<g class=hoverbot><rect x="-28" y="-20" width="56" height="40" rx="16" fill="#ccfff7"/><rect x="-22" y="-14" width="44" height="28" rx="11" fill="#101d39"/><path d="M-9 -4v8M9 -4v8" stroke="#4df4dd" stroke-width="6" stroke-linecap="round"/></g>'}
-function result(title,copy,fn,win){
- phrase(win?[262,330,392,523,659,784]:[247,220,165,123],.16)
- cabinet(title,'<div class="endart '+(win?'win':'')+'">'+(win?'✦ ✦ ✦':'◌')+'</div><h3>'+copy+'</h3><button class=gold onclick="'+fn+'()">Play again</button><button onclick="arcade()">More games</button>')
-}
-// Each side obeys horizontal mirror symmetry. A wall holds one particle in place.
-const chambers=[
- ['A...B','.#.#.','.....','.#.#.','x...y'],
- ['A.#.B','..#..','#...#','..##.','y...x'],
- ['A...B','.#..#','..#..','#..#.','x...y'],
- ['A#..B','...#.','.#...','..#.#','y...x']
-]
-function quantumStep(board,pair,d){
- return pair.map((k,i)=>{
-  let x=k%5+(i?-1:1)*[0,1,0,-1][d],y=Math.floor(k/5)+[-1,0,1,0][d]
-  return x<0||x>=5||y<0||y>=5||board[y][x]==='#'?k:y*5+x
- })
-}
-function quantum(level=0,total=0){
- let map=chambers[level],str=map.join(''),pair=[0,4],history=[],solved=false
- cabinet('Quantum Escape','<div id=readout></div><div class=phase></div><div class=steer>'+['Up','Left','Down','Right','Undo','Reset'].map(x=>'<button>'+x+'</button>').join('')+'</div><p id=guide>Steer cyan onto its ring. Gold mirrors left and right. Use walls to hold one still. Land both together.</p><button class=gold id=more hidden></button>')
- const board=$('.phase'),keys=[...dlg.querySelectorAll('.steer button')],more=$('#more')
- function drawPair(){
-  board.innerHTML=series(25,i=>'<div class="'+(str[i]==='#'?'wall':'')+'">'+['x','y'].map((x,j)=>(str[i]===x?'<i style="color:'+['#68fff0','#ffbd65'][j]+'"></i>':'')+(pair[j]===i?'<b class="orb o'+j+(pair[0]===pair[1]?' dual':'')+'"></b>':'')).join('')+'</div>')
-  $('#readout').textContent='Chamber '+(level+1)+'/4 · Moves '+history.length
-  if(pair[0]===str.indexOf('x')&&pair[1]===str.indexOf('y')){
-   solved=true;phrase([330,494,659]);$('.steer').hidden=true;more.hidden=false
-   $('#guide').textContent=['The lock recognises two particles. It remembers admitting only one.','A message appears in your handwriting. “I’m still on the other side.”','You hear your own voice counting down, one second ahead.','For a moment you have two shadows. Then one waves goodbye.'][level]
-   more.textContent=level===3?'Leave the lab':'Next chamber'
-   more.onclick=()=>level===3?result('Quantum Escape','Both particles escaped in '+(total+history.length)+' moves.','quantum',true):quantum(level+1,total+history.length)
-  }
- }
- keys.forEach((b,i)=>b.onclick=()=>{
-  if(solved)return
-  if(i===5){pair=[0,4];history=[]}
-  else if(i===4)pair=history.pop()||pair
-  else{let next=quantumStep(map,pair,[0,3,2,1][i]);if(String(next)===String(pair))return tone(110);history.push(pair);pair=next}
-  phrase([294,440],.06);drawPair()
- })
- dlg.onkeydown=e=>{let i=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].indexOf(e.key);if(board.isConnected&&i>=0){e.preventDefault();keys[i].click()}}
- drawPair()
-}
-const debates=[
- ['One night of oxygen','The dome has six hours of air. A clinic, a nursery and a relay station share the line.',
- ['Run the clinic',[2,-1,-1],'The last patient wakes to the smell of wet soil. The nursery has opened its doors.'],
- ['Save the seedlings',[-1,2,-1],'The first green shoot breaks through. At the clinic, nurses work the bellows by hand.'],
- ['Call for a tug',[-1,-1,2],'A pilot answers. She has enough fuel for a single landing.']],
- ['The empty berth','A tug brings oxygen. Its pilot asks for asylum. The governor wants her ship.',
- ['Give her sanctuary',[2,0,-2],'The pilot leaves her boots by the door. She sleeps for fourteen hours.'],
- ['Turn the hold into a farm',[-1,2,0],'The children name the first two potatoes after the moons.'],
- ['Hand over the keys',[0,-2,2],'The governor takes off before the pilot can collect her coat.']],
- ['A crack in the roof','Frost creeps across the dormitory. A new seal needs copper.',
- ['Strip the transmitters',[2,0,-2],'The beds are warm again. The evening broadcast goes silent.'],
- ['Close the dormitory',[-2,1,1],'The children sleep under tomato vines. Nobody gets much rest.'],
- ['Melt the ploughs',[0,-2,2],'The roof holds. Eighty volunteers dig the fields with spoons.']],
- ['Someone is listening','A buried antenna receives a distress call from another dome.',
- ['Send the medics',[2,-2,0],'A medic radios home. “They have children too.”'],
- ['Share the harvest',[-1,2,-1],'The first sack comes back full of handwritten thank-you notes.'],
- ['Trade coordinates for fuel',[-2,0,2],'A tanker arrives. The caller refuses to speak to you again.']],
- ['Who gets a vote?','The other dome wants a joint charter. A single chair remains.',
- ['Seat a nurse',[2,-1,-1],'The first bill guarantees air to both domes.'],
- ['Seat a grower',[-1,2,-1],'The first bill makes seeds a public trust.'],
- ['Seat a pilot',[-1,-1,2],'The first bill opens the route between domes.']]
-]
-function assembly(i=0,trust=[4,4,4],echo='',veto=true){
- const factions=['Medics','Growers','Pilots'],lost=trust.findIndex(x=>x<=0)
- if(lost>=0||i===5)return result('The Council',echo+' '+(lost>=0?factions[lost]+' walk out. The charter fails.':'Both domes sign. Your weakest alliance finished at '+Math.min(...trust)+'/7.'),'assembly',lost<0)
- const [title,story,...votes]=debates[i]
- cabinet('The Council',skyline([trust[1]*13,trust[0]*13,50,trust[2]*13],i%2)+'<div class=delegation>'+series(3,j=>'<div>'+factions[j]+' '+trust[j]+'/7<div class=meter><div style="background:'+colors[j]+';width:'+100*trust[j]/7+'%"></div></div></div>')+'</div><p class=echo>'+ (echo||'Keep all three factions above zero for five votes. You can call one recess to skip a vote.')+'</p><small>Vote '+(i+1)+' of 5</small><h3>'+title+'</h3><p>'+story+'</p>'+votes.map(([label,d])=>'<button class=ballot>'+label+'<span>'+d.map((v,k)=>v?factions[k]+' '+sign(v):'').filter(Boolean).join(' · ')+'</span></button>').join('')+(veto?'<button id=recess>Call recess</button>':''))
- dlg.querySelectorAll('.ballot').forEach((b,j)=>b.onclick=()=>{phrase([165,220+j*55],.1,'triangle');assembly(i+1,trust.map((x,k)=>Math.min(7,x+votes[j][1][k])),votes[j][2],veto)})
- if(veto)$('#recess').onclick=()=>assembly(i+1,trust,i===4?'The factions agree to rotate the chair after a final recess.':'The chair postpones the vote. Your one recess is spent.',false)
-}
-const epochs=[
- ['66 million years ago','Ferns brush my antenna. Something enormous has just sneezed on me.','#236753','<path fill="#102e36" d="M0 140Q57 96 129 142L240 200H0ZM412 200L565 90L600 117V200Z"/>'+series(9,i=>'<path transform="translate('+(i*69)+' '+(80+i*41%80)+')" fill="#102e30" d="M-5 130Q10 35 0 0Q-38 -13 -48 29Q-15 18 0 0Q-18 -53 -48 -30L0 0Q45 -52 52 -7L0 0Q50 -4 45 30L0 0L4 130Z"/>')],
- ['Giza · 2500 BCE','I left a tiny square footprint in the wet clay. Please tell Vera to keep that out of the paper.','#c97244','<path fill="#eeae62" d="M0 163L125 38L248 163ZM352 166L460 61L598 166Z"/><path fill="#733e43" d="M125 38L160 163H248ZM460 61L493 166H598Z"/><path fill="#512e45" d="M0 146Q170 188 600 144V200H0Z"/>'],
- ['Highveld · 1896','I followed a whistle through the dust. The station clock is running backwards.','#915354','<path fill="#2a1c37" d="M0 154H600V200H0ZM42 154V91H130V154ZM30 91L85 54L142 91ZM401 153V110H503V82H523V110H551V153Z"/><g fill="#efd28a"><circle cx="85" cy="87" r="17"/><path d="M60 120h18v28H60ZM90 120h18v28H90Z"/></g><path stroke="#351b31" stroke-width="3" d="M85 74V87L97 90"/>'],
- ['Luna · 2400','There’s a recording of Vera in the greenhouse. She’s been calling my name for four hundred years.','#41468c','<circle cx="88" cy="58" r="43" fill="#53d8ea"/><path fill="#6580df" d="M46 55L78 40L89 15Q147 25 127 76L85 86Z"/><path fill="#9394bb" d="M0 156L136 120L228 167L480 129L600 145V200H0Z"/><path fill="#6df2bd55" stroke="#95ffed" stroke-width="3" d="M390 162a74 74 0 0 1 148 0Z M416 162a48 74 0 0 1 96 0M464 90V162M402 125H526"/>'],
- ['Studio · 3000','That’s our red recording light! One last echo and I can get back on air.','#2a587f','<path stroke="#88eced" stroke-width="4" fill="#101828" d="M34 46H178V147H34ZM422 46H566V147H422Z"/><circle cx="494" cy="96" r="27" fill="#ff6677"/><path fill="none" stroke="#7bfcdc" stroke-width="5" d="M48 96H82L92 70L112 120L123 86L130 96H162"/>']
-]
-function timeLost(level=0,lives=3,sequence=[]){
- let [era,story,tint,scene]=epochs[level]
- let pattern=sequence.concat(Math.floor(Math.random()*4))
- if(!level)pattern.push(Math.floor(Math.random()*4),Math.floor(Math.random()*4))
- cabinet('D.O.T. Lost in Time','<svg class=pan viewBox="0 0 600 200" aria-label="D.O.T. in '+era+'"><defs><linearGradient id=portal x2="0" y2="1"><stop stop-color="#100c28"/><stop offset="1" stop-color="'+tint+'"/></linearGradient></defs><rect width="600" height="200" fill="url(#portal)"/>'+series(45,i=>'<circle cx="'+(i*137%600)+'" cy="'+(i*23%140)+'" r="1.2" fill="white"/>')+scene+'<g transform="translate(300 96) scale(1.85)" stroke="#87fcff" stroke-width="2"><circle r="44" stroke-dasharray="2 5" fill="#142846aa"/>'+bot()+'</g></svg><small>'+era+' · '+lives+' lives</small><p>'+story+'</p><div id=readout aria-live=polite>Watch the lights, then repeat.</div><div class=echoes>'+['●','▲','◆','■'].map((x,i)=>'<button aria-label="Pad '+(i+1)+'" style="--glow:'+['#80ffdb','#ffaf77','#bda3ff','#90c6ff'][i]+'">'+x+'</button>').join('')+'</div><button class=gold id=listen>Play sequence</button>')
- const pads=[...dlg.querySelectorAll('.echoes button')],msg=$('#readout'),play=$('#listen')
- let count=0,busy=false
- function flash(j){
-  pads[j].classList.add('flash');tone([262,330,392,523][j])
-  setTimeout(()=>pads[j].classList.remove('flash'),330)
- }
- function watch(){
-  if(!play.isConnected||!dlg.open||document.hidden){play.disabled=false;return}
-  if(count===pattern.length){busy=true;count=0;play.disabled=false;play.textContent='Replay sequence';msg.textContent='Your turn · 0/'+pattern.length;return}
-  msg.textContent='Watch · '+(count+1)+'/'+pattern.length;flash(pattern[count++]);setTimeout(watch,620)
- }
- play.onclick=()=>{busy=false;count=0;play.disabled=true;watch()}
- pads.forEach((b,i)=>b.onclick=()=>{
-  if(!busy)return
-  flash(i)
-  if(pattern[count]!==i){
-   busy=false;play.disabled=true;msg.textContent='Time slip! Needed pad '+(pattern[count]+1)
-   setTimeout(()=>{if(!play.isConnected||!dlg.open)return
-    if(lives===1)return result('Lost in Time','Vera keeps the studio frequency open. Try again from the fern forest.','timeLost',false)
-    lives--;dlg.querySelector('small').textContent=era+' · '+lives+' '+(lives===1?'life':'lives');play.disabled=false;play.textContent='Replay sequence'
-   },650);return
-  }
-  count++;msg.textContent='Your turn · '+count+'/'+pattern.length
-  if(count===pattern.length){
-   busy=false;phrase([523,659,784])
-   msg.textContent='Time lock open';play.textContent=level===4?'Return to Vera':'Jump through time'
-   play.onclick=()=>level===4?result('Back on air','“You’re seven seconds late,” says Vera. D.O.T. shakes a fern out of his microphone. “Long story.”','timeLost',true):timeLost(level+1,lives,pattern)
-  }
- })
 }
 
 </script><script>
@@ -1485,9 +1266,5 @@ function summit(){
  }).join('')+(done?'':'<div class="row offer">'+cost(benefits(s,p,-1))+'<button onclick="chooseHost(-1)">Share project</button></div>')+'<details><summary>How the economy works</summary><p>Figures are fictional. The arrows show your current plan. Each offer shows the net effect if you pick that host.</p><p>A host earns 12 relations. Rivals lose 5, or 10 when their speciality goes elsewhere. A shared project adds 5 for all. Low Unity costs everyone 3 more.</p><p>Below 30 relations, a nation boycotts the next turn, costing 3 Unity unless selected. At 70 or more, it adds one extra point as host. Output of 150 adds two more.</p><p>Power, stability and contracts drive output. At 680 total output, Welfare gains 2. Above 8.5 billion people, the Biosphere loses 2. These effects start the following turn. Migration follows output per person and relations.</p></details>')
 }
 
-if(location.hash==="#arcade")arcade();if(location.hash==="#orbit")orbitRun();if(location.hash==="#grid")powerGrid()
-if(location.hash==='#quantum')quantum()
-if(location.hash==='#council')assembly()
-if(location.hash==='#dot')timeLost()
 
 </script></html>
