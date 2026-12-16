@@ -1,33 +1,3 @@
 # Orbit Rescue
 
-[Arcade index](README.md) · [Code baseline](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/tree/87e8f396de0448f45fa6102d22ca6412e4953f1a)
-
-## Vision
-
-Make a one-thumb rescue feel tense, fair and worth one more flight. Each pod should feel like a person brought home.
-
-**Playtest question** — Can a first-time player explain a miss and improve on the next run?
-
-## Playable baseline · 16 December 2026
-
-Switch between two orbital lanes, recover 20 pods before three misses, and chain catches for a multiplier. A best score stays on the device.
-
-**Start in** dist/arcade.js (orbitRun, frame, paint), dist/cinema.css
-
-## Proposed roadmap
-
-### First contribution · Make a miss understandable
-
-Add a short fading mark at the missed crossing and a matching life-loss cue. Show the last streak in the flight summary.
-
-**Acceptance checks** — A catch never draws a miss. One miss costs one life. With audio off and reduced motion the player can still identify the missed lane. Pause and resume do not advance the crossing.
-
-### Next
-
-Give each group of five survivors a short radio message and a different colour-coded supply ship with a distinct silhouette.
-
-### Later
-
-Offer a separate endurance route with its own record so the original score remains comparable.
-
-See the [shared contributor guide](README.md#how-to-contribute) for branching, builds, tests and handoff. No owner has been assigned in this brief.
+This game now ships independently. Use its [current roadmap](https://github.com/Honey-Badger-Labs/tg-orbit-rescue/blob/main/ROADMAP.md) and [standalone repository](https://github.com/Honey-Badger-Labs/tg-orbit-rescue) for contributions.

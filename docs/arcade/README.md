@@ -4,18 +4,18 @@ The arcade lets players step inside a Tomorrow Gazette story. A vote, a headline
 
 ## Where to start · 16 December 2026
 
-Six games share [Civilisation V9](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/tree/87e8f396de0448f45fa6102d22ca6412e4953f1a). Signal Drift and The Last Editor have separate repositories. The private playable build is ahead of main. At this snapshot main contains V7, [PR #1](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/1) adds V8 and [PR #2](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/2) adds V9 on top of V8. Check both before branching. If V9 is still pending, base game changes on the current V9 head and target that branch. After V9 merges use updated main. This documentation branch is based on main.
+The [Arcade directory](https://github.com/Honey-Badger-Labs/tg-arcade#game-directory) links all eight independent releases and their source repositories. For the five standalone games use the repositories below. [PR #4](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/4) replaces the old bundled entry points with redirects. The historical bundle is [Civilisation V9](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/tree/87e8f396de0448f45fa6102d22ca6412e4953f1a). Signal Drift and The Last Editor have separate repositories. The public playable build is ahead of main. At this snapshot main contains V7, [PR #1](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/1) adds V8 and [PR #2](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/2) adds V9 on top of V8. Check both before branching. For Civilisation check the navigation PR before selecting the latest campaign branch. This documentation branch is based on main.
 
 The briefs distinguish playable features from proposals. The first contributions are available for discussion, with no assignments, deadlines or approved budgets. Start by improving player understanding and replay value. Use the playtest questions to decide what deserves a larger investment.
 
 | Game and brief | First proposed contribution |
 | --- | --- |
 | [Civilisation 3000](civilisation-3000.md) | Give Vera a memory |
-| [Orbit Rescue](orbit-rescue.md) | Make a miss understandable |
-| [Blackout](blackout.md) | Light the clinic |
-| [Quantum Escape](quantum-escape.md) | Preview a mirrored move |
-| [The Council](the-council.md) | Make the pilot remember |
-| [D.O.T. Lost in Time](dot-lost-in-time.md) | Find the fern |
+| [Orbit Rescue](https://github.com/Honey-Badger-Labs/tg-orbit-rescue/blob/main/ROADMAP.md) | Make a miss understandable |
+| [Blackout](https://github.com/Honey-Badger-Labs/tg-blackout/blob/main/ROADMAP.md) | Light the clinic |
+| [Quantum Escape](https://github.com/Honey-Badger-Labs/tg-quantum-escape/blob/main/ROADMAP.md) | Preview a mirrored move |
+| [The Council](https://github.com/Honey-Badger-Labs/tg-the-council/blob/main/ROADMAP.md) | Make the pilot remember |
+| [D.O.T. Lost in Time](https://github.com/Honey-Badger-Labs/tg-dot-lost-in-time/blob/main/ROADMAP.md) | Find the fern |
 | [Signal Drift](https://github.com/Honey-Badger-Labs/tg-signal-drift/blob/docs/arcade-visions/ROADMAP.md) | Explain a failed arrival |
 | [The Last Editor](https://github.com/Honey-Badger-Labs/tg-the-last-editor/blob/docs/arcade-visions/ROADMAP.md) | Explain the morning edition |
 
