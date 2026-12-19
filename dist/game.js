@@ -96,7 +96,7 @@ function render(){
  }
  if(s.flow&&s.flow[2])$('#wire').innerHTML+=' <span class="muted">'+route(s.flow)+'</span>'
  if(bayCode){
-  $('#brief').insertAdjacentHTML('afterbegin',bayRecord())
+  $('#brief').insertAdjacentHTML('afterbegin',familyDesk(t)+bayRecord())
   if(t===1)$('#wire').insertAdjacentHTML('afterbegin','<p>Bay 7 is included in the 2100 forecast. '+cost(bayEffect())+'</p>')
  }
  forecast();save();draw()

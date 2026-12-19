@@ -779,7 +779,7 @@ function report(i=s.t-1,replay=false){
  let buttons=replay?'<div class=tools>'+(i?'<button onclick="report('+(i-1)+',true)">Previous</button>':'')+'<button onclick="journal()">Chronicle</button>'+(i+1<s.t?'<button onclick="report('+(i+1)+',true)">Next scene</button>':end(s)?'<button onclick="celebrate()">Finale</button>':'')+'</div>':(ready(s)?'<button class=gold onclick="flightMap()">Fly a cargo mission</button>':'')+'<button class="'+(ready(s)?'skip':'gold')+'" onclick="dlg.close()">Return to Council</button>'
  let extra=(k.sources?'<details><summary>Why the numbers changed</summary>'+k.sources.map((row,j)=>row.some(Boolean)?'<div class="row cause"><span>'+['Your vote','Project','Upkeep','Council','Host & economy','Research','Cargo','Diplomacy','Bay 7'][j]+'</span>'+cost(row)+'</div>':'').join('')+'<p class=muted>Each system stays between 0 and 100.</p></details>':'')+(k.note?'<p>'+k.note+'</p>':'')+(k.flight?'<p>'+ports[k.flight.port][0]+' delivered '+k.flight.units+' units '+cost(freight({orbit:s.log[i-1]?.orbit},k.flight).delta)+'</p>':'')
  let science=lab?'<aside><small>Breakthrough · '+lab[0]+'</small><p>'+lab[4]+' '+(i<18?'Council hearing in '+(k.year+50)+'.':'')+'</p></aside>':''
- showScene('Tomorrow Gazette · '+k.year,(feature?illustration(art):k.ally!=null?skyline(k.v,k.ally):'')+'<div class="pad story"><small>'+credit+'</small><h2>'+scene.headline+'</h2><p>'+scene.body+'</p>'+transmission(k)+science+'<div class=muted>'+k.choice+' · '+k.build+(k.host>=0?' in '+nations[k.host][1]:'')+'</div>'+deltas(i)+difference(i)+(Math.min(...k.v)<25&&Math.min(...k.v)>0&&i<19?'<p class=bad>'+explanation(i)+'</p>':'')+extra+(!feature?'<details class=photo ontoggle="if(this.open)this.scrollIntoView({block:\x27center\x27})"><summary>View illustration</summary>'+illustration(art)+'</details>':'')+'</div><div class=actions>'+buttons+'</div>')
+ showScene('Tomorrow Gazette · '+k.year,(bayCode&&[2100,2450].includes(k.year)?'<gazette-studio data-year="'+k.year+'"></gazette-studio>':feature?illustration(art):k.ally!=null?skyline(k.v,k.ally):'')+'<div class="pad story"><small>'+credit+'</small><h2>'+scene.headline+'</h2><p>'+scene.body+'</p>'+transmission(k)+science+'<div class=muted>'+k.choice+' · '+k.build+(k.host>=0?' in '+nations[k.host][1]:'')+'</div>'+deltas(i)+difference(i)+(Math.min(...k.v)<25&&Math.min(...k.v)>0&&i<19?'<p class=bad>'+explanation(i)+'</p>':'')+extra+(!feature?'<details class=photo ontoggle="if(this.open)this.scrollIntoView({block:\x27center\x27})"><summary>View illustration</summary>'+illustration(art)+'</details>':'')+'</div><div class=actions>'+buttons+'</div>')
 }
 function showFinal(score,awards,lost){
  let tier=lost?-1:ranks.reduce((a,r,i)=>score>=r[0]?i:a,0),title=lost?'Civilisation fell in '+(2000+50*s.t):ranks[tier][1]
@@ -800,7 +800,7 @@ function showFinal(score,awards,lost){
 }
 function celebrate(){
  const {body,lost,tier}=finalData
- showScene('Final edition · '+(2000+s.t*50),'<div class=stage>'+illustration(lost?'life2':'win')+'<canvas id=sparks></canvas></div>'+body+'<button class=gold onclick="report('+(s.t-1)+',true)">See your final decision</button><button class=skip onclick="dlg.close()">View results</button></div>','cinema finale')
+ showScene('Final edition · '+(2000+s.t*50),'<div class=stage>'+illustration(lost?'life2':'win')+'<canvas id=sparks></canvas></div>'+(bayCode&&!lost?'<gazette-studio data-year="3000"></gazette-studio>':'')+body+'<button class=gold onclick="report('+(s.t-1)+',true)">See your final decision</button><button class=skip onclick="dlg.close()">View results</button></div>','cinema finale')
  if(lost){tone(196);tone(130,.4);return}
  ;[262,330,392,523,659,784,1047].slice(0,4+Math.min(tier,3)).forEach((f,i)=>tone(f,i*.16))
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -1147,6 +1147,92 @@ function skyline(v,fleet){
 }
 
 </script><script>
+// Archive artwork from tomorrow-gazette-archive, telegraph desk portraits.
+// The host chooses all strings. No save fields or timers are required.
+class GazetteStudio extends HTMLElement {
+ connectedCallback(){
+  if(this.shadowRoot)return
+  const root=this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  :host{display:block;margin:10px 0 14px;color:#fff3d9;font:16px/1.38 system-ui;text-align:left}
+  *{box-sizing:border-box}
+  section{overflow:hidden;border-radius:16px;background:linear-gradient(120deg,#172e39,#11192b);border:1px solid #c6a56f88}
+  .film{position:relative;background:#162332}
+  img{display:block;width:100%;max-height:212px;object-fit:cover;object-position:50% 30%}
+  small{font:600 11px monospace;letter-spacing:.09em;text-transform:uppercase;color:#ffd694}
+  .bug{position:absolute;top:9px;left:9px;padding:6px 9px;background:#071522eb;border-radius:6px;color:white}
+  .bug:before{content:"● ";color:#ff826d}
+  .copy{padding:12px 15px 6px}
+  p{margin:5px 0;font:normal 18px/1.36 Georgia,serif}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 12px 12px}
+  button{font:600 14px system-ui;cursor:pointer;min-height:44px;color:#8ef1de;border:1px solid #72c6bf77;background:#0c1625;padding:8px 12px;border-radius:12px}
+  button:focus-visible{outline:3px solid #ffdd93}
+  .bars{display:flex;align-items:center;gap:3px;height:24px}
+  i{width:3px;background:#ffc875;height:var(--h);border-radius:4px}
+  @media(prefers-reduced-motion:no-preference){i{animation:meter .45s alternate 4;animation-delay:var(--d)}@keyframes meter{to{transform:scaleY(.25)}}}
+  @media(max-width:540px){img{max-height:152px}p{font-size:17px}}
+  </style><section><div class="film"><img alt=""><small class="bug">On air</small></div>
+  <div class="copy" aria-live="polite" aria-atomic="true"><small></small><p></p></div>
+  <footer><div class="bars" aria-hidden="true"></div><button type="button"></button></footer></section>`
+  const el=q=>root.querySelector(q),img=el('img'),button=el('button')
+  const data=this.episode(),lines=data.lines
+  let turn=0
+  img.onerror=()=>{img.hidden=true;img.style.display='none';el('.bug').style.position='static'}
+  function show(){
+   const [isDot,line]=lines[turn]
+   img.style.display='block';img.hidden=false
+   img.src=data.path+(isDot?'dot':'vera')+'.webp'
+   img.alt=isDot?'D.O.T. at the studio microphone':'Vera Tomorrow at the studio microphone'
+   el('.copy small').textContent=(isDot?'D.O.T.':'Vera Tomorrow')+' · '+data.label+' · '+(turn+1)+'/'+lines.length
+   el('p').textContent=line
+   el('.bars').innerHTML=[6,12,18,9,21,14,5,11].map((h,i)=>'<i style="--h:'+h+'px;--d:'+(-i*.09)+'s"></i>').join('')
+   button.textContent=turn===lines.length-1?'↻ Replay':lines[turn+1][0]?'D.O.T. replies →':'Vera replies →'
+  }
+  button.onclick=()=>{turn=(turn+1)%lines.length;show();data.cue(lines[turn][0])}
+  show()
+ }
+}
+
+function familyBroadcast(year,history){
+ const place=['wetland','solar roofs','repair yard','food forest','flats'][bayBoard[0]]
+ const keepsake=['a heron feather','a square of blue glass','a brass washer','a seed in a paper twist','a little red door key'][bayBoard[0]]
+ const first=['I drew the first bird that landed. It stood still for me.','We made toast after sunset. Dad said I was eating sunshine.','Mum let me tighten the last bolt. She checked it twice.','I planted a pip. I keep digging it up to see if it’s awake.','I have a window of my own. I can see the whole market.'][bayBoard[0]]
+ const opening=[0,'Coming to you from the future… allegedly. D.O.T., why is there a lunch tin in the archive?']
+ if(year===2058)return [opening,[1,'Plot 1, Bay 7. Beside the '+place+'. Contents include '+keepsake+' and one letter. No lunch.'],[0,'“'+first+'” Signed, Naledi Ndlovu. Age eight.']]
+ const at=history[year/50-41]
+ if(year===2100)return [
+  [0,'Naledi Ndlovu again. She’s fifty now. “I took my daughter to plot 1 today. She wanted to know why we kept '+keepsake+'.”'],
+  [1,['The clinic opened in the market. Naledi was first in line.','The growers sent seeds. Naledi signed for them.','The relay came online. Naledi saw it pass overhead.','The charter failed. Naledi kept the empty visitor’s chair.'][bayChair]],
+  [0,'“I told her it was the first thing we owned here. She put it back in the tin and wrote her name under mine.”']]
+ if(year===2450)return [
+  [0,'A letter from Amara Ndlovu. “The tin has been in our family for 392 years. Today my daughter asked me to open it.”'],
+  [1,'I checked the inventory. One letter, '+keepsake+', and a second envelope marked “For whoever decides what happens next”.'],
+  [0,at.v[0]>=60?'“We took it outside. A kingfisher sat on the fence. My daughter asked if she could keep its colour.”':'“We played the last recording of the kingfisher at Bay 7. My daughter asked which button brings the bird back.”'],
+  [1,'Your project was '+at.build+'. The biosphere stood at '+at.v[0]+' out of 100 when Amara wrote.'],
+  [0,'Vera here. I was going to ask what you’d build next. I think she just did.']]
+ return [[0,'The last delivery from Bay 7. A schoolchild called Lindi Ndlovu has sent the tin back to the studio.'],
+ [1,'942 years in transit. I found '+keepsake+' and a note addressed to me.'],
+ [0,'Go on, then. Read it.'],
+ [1,at.v[1]>=60?'“Dear D.O.T., we’ve packed you lunch. We know you’ve been waiting.”':'“Dear D.O.T., we had to share lunch today. I saved you half.”'],
+ [0,'D.O.T.?'],[1,'I’m updating the inventory. Please give me a minute.']]
+}
+customElements.define('gazette-studio',class extends GazetteStudio{
+ episode(){
+  const year=Number(this.dataset.year)
+  return {label:String(year),path:'studio/',lines:familyBroadcast(year,s.log),cue:dot=>{tone(dot?880:392);tone(dot?660:494,.12)}}
+ }
+})
+function familyDesk(turn){
+ if(!bayCode)return ''
+ const years=[2058,2100,2450,3000].filter((_,i)=>turn>=[0,2,9,20][i])
+ const latest=years.pop()
+ const live=[0,2,9,20].includes(turn)
+ if(!live)years.push(latest)
+ const content=(live?'<gazette-studio data-year="'+latest+'"></gazette-studio>':'')+years.reverse().map(y=>'<details><summary style="cursor:pointer;padding:10px">Studio archive · '+y+'</summary><gazette-studio data-year="'+y+'"></gazette-studio></details>').join('')
+ return live?content:'<details><summary style="cursor:pointer;padding:10px">Vera &amp; D.O.T. · Family broadcasts</summary>'+content+'</details>'
+}
+
+</script><script>
 function bayMap(board,selected=-1,latest=-1,festival=false){
  let svg='<svg style="width:100%;height:auto;display:block;border-radius:12px" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#302855"/><stop offset=".43" stop-color="#b46884"/><stop offset=".66" stop-color="#f9a577"/><stop offset="1" stop-color="#193e5c"/></linearGradient><linearGradient id="bay" x2="0" y2="1"><stop stop-color="#547e92"/><stop offset="1" stop-color="#09273f"/></linearGradient></defs>'
  const path=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
@@ -1245,7 +1331,7 @@ function render(){
  }
  if(s.flow&&s.flow[2])$('#wire').innerHTML+=' <span class="muted">'+route(s.flow)+'</span>'
  if(bayCode){
-  $('#brief').insertAdjacentHTML('afterbegin',bayRecord())
+  $('#brief').insertAdjacentHTML('afterbegin',familyDesk(t)+bayRecord())
   if(t===1)$('#wire').insertAdjacentHTML('afterbegin','<p>Bay 7 is included in the 2100 forecast. '+cost(bayEffect())+'</p>')
  }
  forecast();save();draw()

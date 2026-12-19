@@ -11,3 +11,8 @@ From the repository root, run `python3 -m http.server 8000 --directory dist --bi
 Edit shell.html and the separate CSS and JavaScript files in dist. Run `node bundle.cjs` to regenerate dist/index.html and `sh check.sh` to run the simulation and regression suites. Use Node.js 22 or newer. No npm packages are required.
 
 The originals directory holds the source artwork. To regenerate the image tiles and embedded backups, use `sh package-art.sh` with ImageMagick, GNU sed and GNU coreutils on Linux before rebuilding.
+
+### The lunch tin · Bay 7 broadcasts
+
+Vera and D.O.T. follow the Ndlovu family from a 2058 recording to the 3000 finale. Plot 1, the Council outcome and historical biosphere and welfare values shape their dialogue. The archive reconstructs scenes from the current timeline without writing new save data. Keep the studio component in sync with tg-arcade/dist/sustaincity/studio.js. Rebuild with `node bundle.cjs` and test with `bash check.sh`.
+Studio portraits are local copies of Tomorrow Gazette Archive’s telegraph desk WebPs, 480px, commit 26e9090d6a5e93616c08610aeba95b88b8e9763e.
