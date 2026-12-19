@@ -1,4 +1,17 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civilisation 3000 • Tomorrow Gazette</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civilisation 3000 • Tomorrow Gazette</title><script>
+function oldGame(){
+ const routes={"#arcade": "https://honey-badger-labs.github.io/tg-arcade/", "#orbit": "https://honey-badger-labs.github.io/tg-orbit-rescue/", "#grid": "https://honey-badger-labs.github.io/tg-blackout/", "#quantum": "https://honey-badger-labs.github.io/tg-quantum-escape/", "#council": "https://honey-badger-labs.github.io/tg-the-council/", "#dot": "https://honey-badger-labs.github.io/tg-dot-lost-in-time/"}
+ const dest=routes[location.hash]
+ if(!dest)return
+ let record=''
+ try{
+  let k=location.hash==='#orbit'?'tgRescue':location.hash==='#grid'?'tgGrid':null
+  if(k&&Number(localStorage[k])>0)record='#'+Number(localStorage[k])
+ }catch{}
+ location.replace(dest+'/'+record)
+}
+oldGame();addEventListener('hashchange',oldGame)
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e4edf7;background:radial-gradient(ellipse at 30% 40%,#0e253e,transparent 50%),#050c16;font:16px/1.45 system-ui;--gold:#ffce83;--teal:#74e4dc;--line:#293b50;--dim:#a7bbcf}header,nav,.row,.brand,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:17px 4vw;border-bottom:1px solid var(--line);background:#080f1af2}.brand{font:500 clamp(19px,2vw,30px) Georgia;letter-spacing:.08em;text-transform:uppercase}.brand svg{width:42px;color:var(--gold)}em{color:var(--gold);font-style:normal}
 button{color:inherit;background:#0d1928;border:1px solid #31445a;font:inherit;border-radius:9px;cursor:pointer;padding:10px 14px;touch-action:manipulation}button:hover{border-color:var(--gold)}button:focus-visible{outline:2px solid white}nav button,.tools button{font-size:14px;padding:8px 13px}main{display:grid;grid-template-columns:1.23fr 1fr;width:min(95%,1450px);margin:clamp(18px,3vh,42px) auto;gap:3vw;align-items:start}
@@ -21,12 +34,12 @@ canvas{display:block;width:100%;max-height:52vh;aspect-ratio:9/7;object-fit:cont
 #lab{border-block:1px solid var(--line);margin:10px 0;padding:10px 0}#lab button,.research button,#sciencePreview button{padding:7px 10px;font-size:14px}#lab p,#sciencePreview{font-size:14px;margin-top:7px}#sciencePreview button{background:transparent;color:var(--teal);border:none;padding-left:0;text-align:left}#sciencePreview .cost{display:inline-flex}.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.programs button{position:relative;overflow:hidden;text-align:left}.programs b{color:var(--tint)}.programs span{display:block;color:#bfd2e5;font:13px monospace;margin:3px 0}.programs i{height:3px;background:var(--tint);position:absolute;bottom:0;left:0}.research{margin:20px 0}.milestone{border-left:2px solid #37536b;padding:9px 12px;margin:6px 0;background:#0a1627;font-size:14px}.milestone p{margin:4px 0}.milestone strong{font-size:16px}.signal{width:100%;background:#081421;margin:14px 0;border-radius:9px}
 @media(max-width:430px){#lab button{padding:7px}.programs{gap:4px}#lab small{letter-spacing:.5px}}
 </style><link rel=stylesheet href="cinema.css">
-<header><div class=brand><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-35 24 24)"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg><span>Civilisation <em>3000</em></span></div><nav><button onclick="journal()">Chronicle</button><button onclick="help()">How to play</button><button onclick="settings()" aria-label="Game options">☰</button></nav></header>
+<header><a href="https://honey-badger-labs.github.io/" style="color:inherit;text-decoration:none"><small>Tomorrow Gazette</small><div class=brand><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-35 24 24)"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg><span>Civilisation <em>3000</em></span></div></a><nav><a style="color:var(--gold);padding:7px" href="https://honey-badger-labs.github.io/tg-arcade/">Arcade</a><button onclick="journal()">Chronicle</button><button onclick="help()">How to play</button><button onclick="settings()" aria-label="Game options">☰</button></nav></header>
 <main><div id=left><div class=row><div id=year></div><div id=era></div></div><div class=rail></div>
 <div id=globe><canvas width=900 height=700 aria-label="Earth, Moon and Mars. Drag to rotate Earth."></canvas><div id=orbits></div><button id=rotate onclick="pause()" aria-label="Pause or resume globe">II</button></div>
 <div id=earthbar><button onclick="toggleHistory()" aria-expanded="false" id=historyBtn>Earth timeline</button><span id=climate></span><button onclick="nightView()" aria-pressed="false" id=lights>Night</button></div>
-<section id=historyPanel hidden><div class=row><b id=epoch></b><button onclick="playYears()" id=playYearsBtn>Play</button></div><input type=range min=0 max=0 step=1 aria-label="Earth year" id=years oninput="seekYear(+this.value)"><p id=memory></p><div id=pastValues></div><p class=muted>Forests follow Biosphere and Ecology. Power and Welfare light the cities. Unity connects the capitals.</p><button onclick="toggleHistory()">Return to present</button></section>
-<div id=census></div><div id=stats></div><div id=lab></div><div id=delegates></div><div id=wire></div></div>
+<section id=historyPanel hidden><div class=row><b id=epoch></b><button onclick="playYears()" id=playYearsBtn>Play</button></div><input type=range min=0 max=0 step=1 aria-label="Earth year" id=years oninput="seekYear(+this.value)"><p id=memory></p><div id=pastValues></div><button id=fork onclick="forkTime()">Change history</button><p class=muted>Forests follow Biosphere and Ecology. Power and Welfare light the cities. Unity connects the capitals.</p><button onclick="toggleHistory()">Return to present</button></section>
+<div id=compare></div><div id=census></div><div id=stats></div><div id=lab></div><div id=delegates></div><div id=wire></div></div>
 <section id=brief></section></main>
 <dialog></dialog>
-<script src=world.js></script><script src=planet.js></script><script src=council.js></script><script src=nations.js></script><script src=science.js></script><script src=lab-ui.js></script><script src=stories.js></script><script src=flight.js></script><script src=cinema.js></script><script src=motion.js></script><script src=timeline.js></script><script src=game.js></script></html>
+<script src=world.js></script><script src=planet.js></script><script src=council.js></script><script src=nations.js></script><script src=science.js></script><script src=lab-ui.js></script><script src=stories.js></script><script src=flight.js></script><script src=cinema.js></script><script src=motion.js></script><script src=timeline.js></script><script src=soundscape.js></script><script src=skyline.js></script><script src=game.js></script></html>
