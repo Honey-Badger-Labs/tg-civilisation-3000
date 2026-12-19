@@ -1,4 +1,17 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civilisation 3000 • Tomorrow Gazette</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civilisation 3000 • Tomorrow Gazette</title><script>
+function oldGame(){
+ const routes={"#arcade": "https://honey-badger-labs.github.io/tg-arcade/", "#orbit": "https://honey-badger-labs.github.io/tg-orbit-rescue/", "#grid": "https://honey-badger-labs.github.io/tg-blackout/", "#quantum": "https://honey-badger-labs.github.io/tg-quantum-escape/", "#council": "https://honey-badger-labs.github.io/tg-the-council/", "#dot": "https://honey-badger-labs.github.io/tg-dot-lost-in-time/"}
+ const dest=routes[location.hash]
+ if(!dest)return
+ let record=''
+ try{
+  let k=location.hash==='#orbit'?'tgRescue':location.hash==='#grid'?'tgGrid':null
+  if(k&&Number(localStorage[k])>0)record='#'+Number(localStorage[k])
+ }catch{}
+ location.replace(dest+'/'+record)
+}
+oldGame();addEventListener('hashchange',oldGame)
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e4edf7;background:radial-gradient(ellipse at 30% 40%,#0e253e,transparent 50%),#050c16;font:16px/1.45 system-ui;--gold:#ffce83;--teal:#74e4dc;--line:#293b50;--dim:#a7bbcf}header,nav,.row,.brand,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:17px 4vw;border-bottom:1px solid var(--line);background:#080f1af2}.brand{font:500 clamp(19px,2vw,30px) Georgia;letter-spacing:.08em;text-transform:uppercase}.brand svg{width:42px;color:var(--gold)}em{color:var(--gold);font-style:normal}
 button{color:inherit;background:#0d1928;border:1px solid #31445a;font:inherit;border-radius:9px;cursor:pointer;padding:10px 14px;touch-action:manipulation}button:hover{border-color:var(--gold)}button:focus-visible{outline:2px solid white}nav button,.tools button{font-size:14px;padding:8px 13px}main{display:grid;grid-template-columns:1.23fr 1fr;width:min(95%,1450px);margin:clamp(18px,3vh,42px) auto;gap:3vw;align-items:start}
@@ -79,13 +92,72 @@ tg-scene.still,tg-scene.still.wide{aspect-ratio:auto;background:none}
  .story .impact b{grid-column:2;grid-row:2;text-align:right}
  .story .impact{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.split{padding:12px;border:1px solid #45767a;border-radius:12px;margin:12px 0;background:#0a1d2c}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-size:15px}
+.twins em{font-style:normal}
+.split button{font-size:14px;padding:9px;margin-top:8px}
+nav{flex-wrap:wrap}
+dialog.arc{padding:16px;width:min(94vw,480px);max-height:94dvh;background:linear-gradient(150deg,#102942,#050c18 75%);overflow:auto}
+.arc h2{font:normal 32px Georgia;margin:6px 0}
+.arc p{color:#c0d0e0;font-size:16px}
+.arc .row{gap:6px}
+.arc .row button{padding:8px 11px}
+.cab{display:block;width:100%;text-align:left;margin:12px 0;padding:17px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 90% 60%,#24505f,transparent 55%),#091528}
+.cab svg{float:right;width:28%;max-width:92px}
+.cab b{display:block;font:26px Georgia;color:#fff;margin:6px 0}
+.arc a{color:var(--teal);display:inline-block;padding:10px 8px}
+.arc canvas,.power{width:min(100%,49dvh);display:block;aspect-ratio:1;margin:12px auto;touch-action:manipulation}
+.power{display:grid;gap:4px}
+.power button{padding:0;aspect-ratio:1;border-radius:8px;display:grid;place-items:center}
+.power svg{width:100%;height:100%}
+.power .lit{background:#0d3640;border-color:#387578}
+.power .lit svg{filter:drop-shadow(0 0 4px #58ffda88)}
+.arc .gold{margin:6px 0}
+.arc #readout{font:16px monospace;color:var(--gold);text-align:center}
+@media(max-width:420px){nav{width:100%;gap:3px}header nav button{padding:8px 6px}}
+.treaty{border-left:3px solid var(--gold);background:#132436;margin:14px 0;padding:12px}
+.treaty button,.arc .ballot{width:100%;margin-bottom:7px;text-align:left}
+.treaty button{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.arc .ballot span{display:block;color:#92ebdf;font-size:14px}
+.pan{display:block;width:100%;overflow:hidden;background:#101930}
+.arc .pan{border-radius:12px;margin:10px 0}
+.arc .row{flex-wrap:wrap;font-size:14px}
+.arc .row button{padding:9px 7px}
+.arc .cab{min-height:119px}
+.arc .cab svg{margin-left:6px}
+.delegation{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px}
+.arc .echo{border-left:2px solid var(--gold);padding-left:12px;color:#ffd799}
+.phase{display:grid;width:min(100%,40dvh);aspect-ratio:1;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px auto}
+.phase>div{display:grid;place-items:center;background:#191e3c;border-radius:12%;position:relative;border:1px solid #444678}
+.phase .wall{background:repeating-linear-gradient(135deg,#575095 0 4px,#302951 4px 9px)}
+.phase i,.phase b{position:absolute;aspect-ratio:1;border-radius:50%;width:75%;border:3px dashed}
+.phase b{width:46%;border:0;background:radial-gradient(circle at 35% 30%,white,currentColor 44%,#19214a);box-shadow:0 0 15px currentColor}
+.o0{color:#68fff0}.o1{color:#ffbd65}.dual.o0{left:3%}.dual.o1{right:3%}
+.steer:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.steer button{padding:10px 5px;min-height:44px}
+.steer button:first-child{grid-column:2;grid-row:1}
+.steer button:nth-child(5){grid-row:1;grid-column:1;color:var(--teal)}
+.steer button:last-child{grid-row:1;grid-column:3;color:var(--gold)}
+.echoes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.echoes button{color:var(--glow);border-color:var(--glow);font-size:26px;aspect-ratio:1;padding:0}
+.echoes .flash{box-shadow:0 0 26px var(--glow);background:var(--glow);color:#07162a}
+.endart{text-align:center;font-size:44px;color:var(--teal);padding:30px 0;background:radial-gradient(ellipse,#2c4769,transparent 70%)}
+.endart.win{color:var(--gold);text-shadow:0 0 20px #ffa861}
+@media(prefers-reduced-motion:no-preference){
+ .hoverbot{animation:floatBot 2s infinite alternate ease-in-out}
+ .transit{animation:crossPort 12s linear infinite}
+ .endart.win{animation:shineIn .65s ease-out}
+}
+@keyframes floatBot{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@keyframes crossPort{from{transform:translateX(-90px)}to{transform:translateX(610px)}}
+@keyframes shineIn{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
-<header><div class=brand><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-35 24 24)"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg><span>Civilisation <em>3000</em></span></div><nav><button onclick="journal()">Chronicle</button><button onclick="help()">How to play</button><button onclick="settings()" aria-label="Game options">☰</button></nav></header>
+<header><a href="https://honey-badger-labs.github.io/" style="color:inherit;text-decoration:none"><small>Tomorrow Gazette</small><div class=brand><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-35 24 24)"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg><span>Civilisation <em>3000</em></span></div></a><nav><a style="color:var(--gold);padding:7px" href="https://honey-badger-labs.github.io/tg-arcade/">Arcade</a><button onclick="journal()">Chronicle</button><button onclick="help()">How to play</button><button onclick="settings()" aria-label="Game options">☰</button></nav></header>
 <main><div id=left><div class=row><div id=year></div><div id=era></div></div><div class=rail></div>
 <div id=globe><canvas width=900 height=700 aria-label="Earth, Moon and Mars. Drag to rotate Earth."></canvas><div id=orbits></div><button id=rotate onclick="pause()" aria-label="Pause or resume globe">II</button></div>
 <div id=earthbar><button onclick="toggleHistory()" aria-expanded="false" id=historyBtn>Earth timeline</button><span id=climate></span><button onclick="nightView()" aria-pressed="false" id=lights>Night</button></div>
-<section id=historyPanel hidden><div class=row><b id=epoch></b><button onclick="playYears()" id=playYearsBtn>Play</button></div><input type=range min=0 max=0 step=1 aria-label="Earth year" id=years oninput="seekYear(+this.value)"><p id=memory></p><div id=pastValues></div><p class=muted>Forests follow Biosphere and Ecology. Power and Welfare light the cities. Unity connects the capitals.</p><button onclick="toggleHistory()">Return to present</button></section>
-<div id=census></div><div id=stats></div><div id=lab></div><div id=delegates></div><div id=wire></div></div>
+<section id=historyPanel hidden><div class=row><b id=epoch></b><button onclick="playYears()" id=playYearsBtn>Play</button></div><input type=range min=0 max=0 step=1 aria-label="Earth year" id=years oninput="seekYear(+this.value)"><p id=memory></p><div id=pastValues></div><button id=fork onclick="forkTime()">Change history</button><p class=muted>Forests follow Biosphere and Ecology. Power and Welfare light the cities. Unity connects the capitals.</p><button onclick="toggleHistory()">Return to present</button></section>
+<div id=compare></div><div id=census></div><div id=stats></div><div id=lab></div><div id=delegates></div><div id=wire></div></div>
 <section id=brief></section></main>
 <dialog></dialog>
 <script>
@@ -132,16 +204,18 @@ function event(s){
 function change(str){return str.split('|')[1].replace('−','-').split(',').map(Number)}
 function drain(s){return s.v.map((v,i)=>-5-Math.floor(s.t/8)-(s.hard?1:0)+Math.floor((s.l[i]+1)/2)-(s.v[(i+3)%4]<25?3:0))}
 function simulate(s,p,c,bid=-1,h=null,f=null,flight=null){
+ const treaty=stateOffer(s)
  const ship=flight?freight(s,flight):null
  const rd=f===null?null:discovery(s,f,h)
  const regional=h===null?[0,0,0,0]:benefits(s,p,h)
  let {trust,delta,pact,note,signed,verdict}=deal(s,p,c,bid)
  let e=event(s),d=drain(s),a=c<0?[0,0,0,0]:change(e[2+c]),l=s.l.slice()
- let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
+ let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+(treaty?.delta[i]||0)+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
  const data=h===null?{}:economy(s,p,h,v)
  if(p<0||c<0)return {v,...data}
  let entry={signed,verdict,note,year:2050+s.t*50,title:e[0],choice:e[c+2].split('|')[0],build:project(s,p),v}
  if(f!==null)entry.sources=[a,boosts[p],d,delta,regional,rd.bonus,ship?.delta||[0,0,0,0]]
+ if(treaty){entry.ally=s.envoy;entry.sources?.push(treaty.delta)}
  if(h!==null)Object.assign(entry,{host:h,...data})
  if(rd){
   data.science=rd.science
@@ -152,7 +226,7 @@ function simulate(s,p,c,bid=-1,h=null,f=null,flight=null){
   if(flight)entry.flight=flight
   entry.orbit=data.orbit={loads,free:free||entry.choice==='Recognise Mars'}
  }
- l[p]=Math.min(5,l[p]+1);return {...s,...data,pact,trust,t:s.t+1,v,l,log:s.log.concat(entry)}
+ l[p]=Math.min(5,l[p]+1);return {...s,...data,envoy:null,pact,trust,t:s.t+1,v,l,log:s.log.concat(entry)}
 }
 function end(s){return Math.min(...s.v)<=0||s.t===20}
 function project(s,p){return projects[p][s.l[p]]||['Restore habitats','Fund public care','Renew the charter','Expand the fleet'][p]}
@@ -187,6 +261,38 @@ function dispatch(last){if(last.hearing>=0)return last.title+' · '+last.choice
  if(j>=0)return headlines[i][j]
  let k=event({...s,t:i}).slice(2).findIndex(x=>x.split('|')[0]===last.choice)
  return special[i]?.[k]||last.choice}
+
+// The Tidal League and the Sun Fleet remember which offers Earth backed.
+const embassies=[
+ ['A harbour in the sky','The Tidal League has a floating hospital. The Sun Fleet has a lift to orbit. Both want the last berth.',
+ ['Moor the hospital',[0,9,2,-5],'An orderly wheels the first patient down the gangway. Two hundred kilometres overhead, an empty lift goes up.'],
+ ['Anchor the lift',[-3,0,-2,10],'The journey takes nine minutes. Below the launch tower, the hospital waits at sea.']],
+ ['The price of rain','The League wants to seed rain over the salt flats. The Fleet needs clear skies for its mirrors.',
+ ['Bring the rain',[10,0,0,-5],'For the first time in a century, the children of the flats learn the word puddle.'],
+ ['Keep the skies clear',[-5,3,0,8],'At midnight the bakery starts its third shift. Outside, salt blows against the glass.']],
+ ['A passport for the tide','League children born at sea have no papers. The Fleet offers citizenship in exchange for ten years of service.',
+ ['Give them Earth papers',[0,-4,10,0],'A girl signs her own name at the border. The officer presses the stamp into her hand.'],
+ ['Take the Fleet offer',[0,7,-5,4],'Twenty cadets leave on the morning shuttle. One presses a wet hand to the glass until the sea disappears.']],
+ ['The last crossing','A solar storm is coming. The League can shelter the mainland. The Fleet can shield the stations.',
+ ['Open the sea gates',[3,8,0,-5],'Whole streets sleep in the hulls. Above them, the station lights go out one by one.'],
+ ['Raise the orbital shield',[0,-5,3,9],'The stations flare green. On the coast, neighbours pass candles from balcony to balcony.']]
+]
+function embassy(state){
+ if(state.t%5!==1)return null
+ const [title,intro,...offers]=embassies[Math.floor(state.t/5)]
+ return {title,intro,offers:offers.map(([label,base,story],i)=>{
+  const loyal=state.log.filter(x=>x.ally===i).length
+  const delta=base.slice();delta[2]+=2*loyal
+  return {label,story,delta,loyal}
+ })}
+}
+function leagueEnd(state){
+ const tally=[0,1].map(i=>state.log.filter(x=>x.ally===i).length)
+ if(!Math.max(...tally))return ''
+ return tally[0]===tally[1]?' The League and the Fleet sign their first joint charter on the deck of a hospital ship.':tally[0]>tally[1]?' The League moves its assembly ashore. Its new chamber rises and falls with the tide.':' The Fleet gives Earth a seat on its bridge. The first captain elected there grew up at sea.'
+}
+
+function stateOffer(state){return state.envoy==null?null:embassy(state)?.offers[state.envoy]}
 
 </script><script>
 const sky=document.querySelector('canvas'),ctx=sky.getContext('2d'),pi=Math.PI,sin=Math.sin,cos=Math.cos
@@ -651,16 +757,16 @@ function report(i=s.t-1,replay=false){
  const feature=i===0||i===4||i===9||i===14||i===19||k.found===8
  const credit=scene.headline===k.title?'Vera reports':'Vera reports · '+k.title
  let buttons=replay?'<div class=tools>'+(i?'<button onclick="report('+(i-1)+',true)">Previous</button>':'')+'<button onclick="journal()">Chronicle</button>'+(i+1<s.t?'<button onclick="report('+(i+1)+',true)">Next scene</button>':end(s)?'<button onclick="celebrate()">Finale</button>':'')+'</div>':(ready(s)?'<button class=gold onclick="flightMap()">Fly a cargo mission</button>':'')+'<button class="'+(ready(s)?'skip':'gold')+'" onclick="dlg.close()">Return to Council</button>'
- let extra=(k.sources?'<details><summary>Why the numbers changed</summary>'+k.sources.map((row,j)=>row.some(Boolean)?'<div class="row cause"><span>'+['Your vote','Project','Upkeep','Council','Host & economy','Research','Cargo'][j]+'</span>'+cost(row)+'</div>':'').join('')+'<p class=muted>Each system stays between 0 and 100.</p></details>':'')+(k.note?'<p>'+k.note+'</p>':'')+(k.flight?'<p>'+ports[k.flight.port][0]+' delivered '+k.flight.units+' units '+cost(freight({orbit:s.log[i-1]?.orbit},k.flight).delta)+'</p>':'')
+ let extra=(k.sources?'<details><summary>Why the numbers changed</summary>'+k.sources.map((row,j)=>row.some(Boolean)?'<div class="row cause"><span>'+['Your vote','Project','Upkeep','Council','Host & economy','Research','Cargo','Diplomacy'][j]+'</span>'+cost(row)+'</div>':'').join('')+'<p class=muted>Each system stays between 0 and 100.</p></details>':'')+(k.note?'<p>'+k.note+'</p>':'')+(k.flight?'<p>'+ports[k.flight.port][0]+' delivered '+k.flight.units+' units '+cost(freight({orbit:s.log[i-1]?.orbit},k.flight).delta)+'</p>':'')
  let science=lab?'<aside><small>Breakthrough · '+lab[0]+'</small><p>'+lab[4]+' '+(i<18?'Council hearing in '+(k.year+50)+'.':'')+'</p></aside>':''
- showScene('Tomorrow Gazette · '+k.year,(feature?illustration(art):'')+'<div class="pad story"><small>'+credit+'</small><h2>'+scene.headline+'</h2><p>'+scene.body+'</p>'+science+'<div class=muted>'+k.choice+' · '+k.build+(k.host>=0?' in '+nations[k.host][1]:'')+'</div>'+deltas(i)+(Math.min(...k.v)<25&&Math.min(...k.v)>0&&i<19?'<p class=bad>'+explanation(i)+'</p>':'')+extra+(!feature?'<details class=photo ontoggle="if(this.open)this.scrollIntoView({block:\x27center\x27})"><summary>View illustration</summary>'+illustration(art)+'</details>':'')+'</div><div class=actions>'+buttons+'</div>')
+ showScene('Tomorrow Gazette · '+k.year,(feature?illustration(art):k.ally!=null?skyline(k.v,k.ally):'')+'<div class="pad story"><small>'+credit+'</small><h2>'+scene.headline+'</h2><p>'+scene.body+'</p>'+transmission(k)+science+'<div class=muted>'+k.choice+' · '+k.build+(k.host>=0?' in '+nations[k.host][1]:'')+'</div>'+deltas(i)+difference(i)+(Math.min(...k.v)<25&&Math.min(...k.v)>0&&i<19?'<p class=bad>'+explanation(i)+'</p>':'')+extra+(!feature?'<details class=photo ontoggle="if(this.open)this.scrollIntoView({block:\x27center\x27})"><summary>View illustration</summary>'+illustration(art)+'</details>':'')+'</div><div class=actions>'+buttons+'</div>')
 }
 function showFinal(score,awards,lost){
  let tier=lost?-1:ranks.reduce((a,r,i)=>score>=r[0]?i:a,0),title=lost?'Civilisation fell in '+(2000+50*s.t):ranks[tier][1]
  let key='civ5best'+Number(s.hard),best=0
  try{best=Number(localStorage[key]||0);if(!lost&&score>best)localStorage[key]=score}catch{}
  let low=s.v.indexOf(Math.min(...s.v)),high=s.v.indexOf(Math.max(...s.v)),total=s.v.reduce((x,y)=>x+y)
- let recap=lost?names[low]+' reached zero. '+explanation(s.t-1)+'Rewind and protect '+names[low]+' first.':'You carried humanity through 1,000 years. '+names[high]+' led at '+s.v[high]+'. '+(s.v[low]===s.v[high]?'All four systems finished level.':names[low]+' finished at '+s.v[low]+'.')+contactEnding(s)
+ let recap=lost?names[low]+' reached zero. '+explanation(s.t-1)+'Rewind and protect '+names[low]+' first.':'You carried humanity through 1,000 years. '+names[high]+' led at '+s.v[high]+'. '+(s.v[low]===s.v[high]?'All four systems finished level.':names[low]+' finished at '+s.v[low]+'.')+contactEnding(s)+leagueEnd(s)
  const next=lost?'A campaign victory requires all four systems above zero in 3000.':tier===4?'Highest rank achieved.':(ranks[tier+1][0]-score)+' more points for '+ranks[tier+1][1]+' ('+ranks[tier+1][0]+').'
  let history=lost?'':(best?score>best?'New best · +'+(score-best):'Personal best · '+best:'First recorded victory')+' · '+(s.hard?'Hard':'Standard')
  let highlight=s.log.reduce((a,b)=>{let change=x=>{let i=(x.year-2050)/50;return x.v.reduce((n,v,j)=>n+v-(i?s.log[i-1].v:newGame(s.hard).v)[j],0)};return change(b)>change(a)?b:a})
@@ -912,6 +1018,8 @@ function toggleHistory(){
 }
 function seekYear(t,playing=false){
  if(!playing)stopYears()
+ $('#fork').hidden=!!original||t>=s.t
+ $('#fork').textContent='Replay from '+(2000+t*50)
  pastEarth=earthAt(s,t)
  $('#years').value=t
  $('#epoch').textContent='Earth · '+(2000+t*50)
@@ -931,14 +1039,100 @@ function playYears(){
   if(t>=s.t)stopYears()
  },1700)
 }
+function replayTo(state,t){
+ let n=newGame(state.hard)
+ for(const item of state.log.slice(0,t)){
+  const i=tracks.findIndex((_,j)=>project(n,j)===item.build)
+  const k=event(n).slice(2).findIndex(x=>x.split('|')[0]===item.choice)
+  if(i<0||k<0)throw Error('Unrecognised decision')
+  n.envoy=item.ally??null;n=simulate(n,i,k,item.signed??-1,item.host??null,item.focus??null,item.flight??null)
+ }
+ return n
+}
+function forkTime(){
+ stopYears()
+ const t=+$('#years').value
+ if(original||t>=s.t)return
+ let n
+ try{n=replayTo(s,t)}catch{return pop('Replay unavailable','<p>This save uses an earlier set of choices. Your history is intact.</p>')}
+ original={s,p,c,cargo,focus,host,bid,t}
+ s=n;p=c=host=bid=-1;cargo=null;focus=0
+ render();$('#brief').scrollIntoView({block:'start'})
+}
+function resolveTime(restore){
+ if(!original||!confirm(restore?'Return to the original and discard your replay?':'Keep this timeline and discard the original?'))return
+ if(restore)({s,p,c,cargo,focus,host,bid}=original)
+ original=null;render();window.scrollTo(0,0)
+}
+function difference(i){
+ if(!original||i<original.t||i>=original.s.t)return ''
+ const a=original.s.log[i],b=s.log[i]
+ return '<aside><small>Other Earth · '+a.year+'</small><p>'+a.choice+' · '+a.build+'</p><div class=twins>'+a.v.map((v,j)=>'<span>'+names[j]+'<br>'+v+' vs <b>'+b.v[j]+'</b> <em class="'+(b.v[j]<v?'bad':'good')+'">'+sign(b.v[j]-v)+'</em></span>').join('')+'</div><small>Original vs replay</small></aside>'
+}
+function compareTime(){
+ $('#compare').innerHTML=original?'<div class=split><small>Split timeline · '+(2000+50*original.t)+'</small>'+(difference(s.t-1)||'<p>'+(s.t>original.s.t?'You’ve passed the end of the original timeline.':'Your original Earth is saved. Cast a vote to compare outcomes.')+'</p>')+'<button onclick="resolveTime(true)">Restore original</button> <button onclick="resolveTime(false)">Keep replay</button></div>':''
+}
+
+</script><script>
+function audioSwitch(){
+ return '<button data-sound aria-pressed="'+sound+'" onclick="changeAudio()">'+(sound?'Sound on':'Sound off')+'</button>'
+}
+function changeAudio(){
+ try{
+  audio??=new (window.AudioContext||window.webkitAudioContext)()
+  sound=!sound
+  if(sound){audio.resume();phrase([330,494,660])}else {audio.close();audio=null}
+  document.querySelectorAll('[data-sound]').forEach(b=>{b.textContent=sound?'Sound on':'Sound off';b.setAttribute('aria-pressed',sound)})
+ }catch{sound=false;document.querySelectorAll('[data-sound]').forEach(b=>b.textContent='Audio unavailable')}
+}
+function phrase(notes,pace=.14,type='sine'){
+ if(!sound)return
+ notes.forEach((hz,i)=>{
+  let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*pace
+  o.type=type;o.frequency.value=hz;o.connect(g);g.connect(audio.destination)
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.054,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.72)
+  o.start(t);o.stop(t+.74)
+ })
+}
+function editionSound(k){
+ if(Math.min(...k.v)<25)return phrase([220,196,147,110],.22,'triangle')
+ if(k.found>=0)return phrase([294,440,587,740,880],.12)
+ if(k.ally===0)return phrase([262,330,392,523,392],.18)
+ if(k.ally===1)return phrase([196,294,440,659],.16,'triangle')
+ phrase([[220,330,440],[262,392,330],[294,440,554],[330,494,659]][k.v.indexOf(Math.max(...k.v))])
+}
+function embassyPanel(){
+ const e=embassy(s)
+ if(!e)return ''
+ return '<section class=treaty><small>Diplomacy · Optional</small><h3>'+e.title+'</h3><p>'+e.intro+'</p>'+e.offers.map((o,i)=>'<button class="'+(s.envoy===i?'chosen':'')+'" aria-pressed="'+(s.envoy===i)+'" onclick="negotiate('+i+')">'+o.label+cost(o.delta)+'</button>').join('')+'<p class=muted>'+(s.envoy==null?'Each previous deal with the same ally adds 2 Unity.':'Tap again to remain neutral. Unity bonus included · +'+2*e.offers[s.envoy].loyal)+'</p></section>'
+}
+function negotiate(i){
+ s.envoy=s.envoy===i?null:i;$('#treaties').innerHTML=embassyPanel()
+ forecast();save();phrase(i?[247,370]:[330,494])
+}
+function transmission(k){
+ if(k.ally==null)return ''
+ return '<aside><small>Vera aboard the '+(k.ally?'Sun Fleet':'Tidal League flagship')+'</small><p>'+embassies[Math.floor((k.year-2050)/250)][2+k.ally][2]+'</p></aside>'
+}
+
+</script><script>
+function series(n,f){return Array.from({length:n},(_,i)=>f(i)).join('')}
+function skyline(v,fleet){
+ let [bio,wealth,unity,energy]=v
+ let towers=series(28,i=>{
+  let h=12+(i*71%53)*(.6+wealth/150),x=i*22
+  return '<g transform="translate('+x+' '+(123-h)+')"><path fill="#0c1c32" d="M0 0h18v'+h+'H0Z"/><path stroke="#132740" stroke-width="2" d="M9 0v-14"/>'+series(Math.floor(h/9),j=>'<path stroke="'+((j*23+i*37)%100<energy?'#ffdd9a':'#264264')+'" stroke-width="3" stroke-dasharray="4 2" d="M3 '+(6+j*9)+'h12"/>')+'</g>'
+ })
+ return '<svg class=pan viewBox="0 0 600 162" role="img" aria-label="Harbour skyline with lights powered by your grid"><defs><linearGradient id=horizon x2="0" y2="1"><stop stop-color="#121939"/><stop offset=".66" stop-color="'+(fleet?'#f88959':'#41c4c0')+'"/><stop offset="1" stop-color="#fde19f"/></linearGradient></defs><path fill="url(#horizon)" d="M0 0H600V130H0Z"/><circle cx="403" cy="79" r="53" fill="#ffdfac"/>'+series(42,i=>'<circle fill="white" cx="'+(i*113%600)+'" cy="'+(i*17%55)+'" r=".9"/>')+'<path fill="#242b50" d="M0 78L80 39L166 95L260 71L413 114L562 43L600 60V126H0Z"/>'+towers+'<path fill="#112e45" d="M0 123H600V162H0Z"/>'+series(35,i=>'<path stroke="#75d5d5" opacity=".48" d="M'+(i*137%590)+' '+(127+i*19%35)+'h19"/>')+series(Math.floor(bio/4),i=>'<circle cx="'+(i*47%600)+'" cy="120" r="7" fill="#17645c"/>')+'<g class=transit transform="translate(240 0)">'+(fleet?'<path fill="#e0fcff" d="M0 27l44 -12 29 10 -39 5Z"/><path stroke="#ffbd69" stroke-width="3" d="M0 26h-26"/>':'<path fill="#f8d499" d="M0 134h86l-13 10H12Z"/><path fill="white" d="M18 134v-11h40v11Z"/><path stroke="#ff695b" stroke-width="4" d="M27 129h9m-4 -5v9"/>')+'</g></svg>'
+}
 
 </script><script>
 const $=q=>document.querySelector(q),dlg=$('dialog'),colors=['#82dc94','#ff9d88','#a3b5ff','#ffd17b']
-let focus=0,host=-1,bid=-1,s=newGame(),p=-1,c=-1,records=[],sound=false,audio
-try{({s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage.civ3000)||{s,p,c,records})}catch{}
+let original=null,focus=0,host=-1,bid=-1,s=newGame(),p=-1,c=-1,records=[],sound=false,audio
+try{({original=null,s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage.civ3000)||{s,p,c,records})}catch{}
 const icons=['M20 3C18 7 2 2 4 15Q7 23 16 18Q22 14 20 3ZM3 21L15 10','M12 21L4 13C-3 5 8 0 12 7C16 0 27 5 20 13Z','M5 20L12 5L19 20ZM9 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M2 19h6 M16 19h6','M14 2L4 14H11L10 22L20 9H13Z']
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="'+colors[i]+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+icons[i]+'"/></svg>'}
-function save(){try{localStorage.civ3000=JSON.stringify({s,p,c,records,cargo,focus,host,bid})}catch{}}
+function save(){try{localStorage.civ3000=JSON.stringify({original,s,p,c,records,cargo,focus,host,bid})}catch{}}
 function tone(f,t=0){if(!sound)return;let o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+t;o.connect(g);g.connect(audio.destination);o.frequency.value=f;g.gain.setValueAtTime(.08,start);g.gain.exponentialRampToValueAtTime(.0001,start+.8);o.start(start);o.stop(start+.8)}
 function sign(v){return v>0?'+'+v:String(v)}
 function cost(d){return '<span class=cost>'+d.map((v,i)=>v?'<span title="'+names[i]+' '+sign(v)+'" aria-label="'+names[i]+' '+sign(v)+'" class="'+(v<0?'bad':'good')+'">'+icon(i)+sign(v)+'</span>':'').join('')+'</span>'}
@@ -952,7 +1146,7 @@ function forecast(){
  $('#go').textContent=p<0&&c<0?'Choose a response and a project':p<0?'Choose a project':c<0?'Choose a response':'Advance to '+(2050+s.t*50)
 }
 function render(){
- resetTimeline()
+ resetTimeline();compareTime()
  if(!end(s))focus=nextFocus(s,focus)
  let t=s.t,year=2000+t*50,finished=end(s)
  $('#year').innerHTML='<small>Earth • Sol system</small><h1>'+year+'</h1>'
@@ -963,7 +1157,7 @@ function render(){
  if(finished)finish()
  else{
  let e=event(s)
- $('#brief').innerHTML='<div class=row><span class=tag>◆ '+(hearing(s)>=0?'Discovery hearing':'Council session')+'</span><button class=muted style="padding:5px 9px" onclick="details()">Forecast</button></div><h2>'+e[0]+'</h2><p>'+e[1]+'</p><div class=label><b>1 &nbsp; Choose a response</b></div>'+e.slice(2).map((x,i)=>'<button aria-pressed="'+(c===i)+'" class="action '+(c===i?'chosen':'')+'" onclick="selectMove(false,'+i+',this)">'+x.split('|')[0]+cost(change(x))+'</button>').join('')+'<div class="row label"><b>2 &nbsp; Fund one project</b><button class=muted style="padding:4px 8px" onclick="tree()">Tech tree</button></div><div class=grid>'+tracks.map((x,i)=>'<button aria-pressed="'+(p===i)+'" class="'+(p===i?'chosen':'')+'" onclick="selectMove(true,'+i+',this)"><small style="color:'+colors[i]+'">'+x+' · '+s.l[i]+'/5</small>'+project(s,i)+'</button>').join('')+'</div><div id=hosts></div><div id=sciencePreview></div><div id=pledge></div><div id=forecast></div><button class=gold id=go onclick="advance()"></button>'
+ $('#brief').innerHTML='<div class=row><span class=tag>◆ '+(hearing(s)>=0?'Discovery hearing':'Council session')+'</span><button class=muted style="padding:5px 9px" onclick="details()">Forecast</button></div><h2>'+e[0]+'</h2><p>'+e[1]+'</p><div class=label><b>1 &nbsp; Choose a response</b></div>'+e.slice(2).map((x,i)=>'<button aria-pressed="'+(c===i)+'" class="action '+(c===i?'chosen':'')+'" onclick="selectMove(false,'+i+',this)">'+x.split('|')[0]+cost(change(x))+'</button>').join('')+'<div class="row label"><b>2 &nbsp; Fund one project</b><button class=muted style="padding:4px 8px" onclick="tree()">Tech tree</button></div><div class=grid>'+tracks.map((x,i)=>'<button aria-pressed="'+(p===i)+'" class="'+(p===i?'chosen':'')+'" onclick="selectMove(true,'+i+',this)"><small style="color:'+colors[i]+'">'+x+' · '+s.l[i]+'/5</small>'+project(s,i)+'</button>').join('')+'</div><div id=hosts></div><div id=sciencePreview></div><div id=pledge></div><div id=treaties>'+embassyPanel()+'</div><div id=forecast></div><button class=gold id=go onclick="advance()"></button>'
  }
  if(s.flow&&s.flow[2])$('#wire').innerHTML+=' <span class="muted">'+route(s.flow)+'</span>'
  forecast();save();draw()
@@ -978,7 +1172,7 @@ function advance(force=false){
  if(pastEarth)toggleHistory()
  if(end(s)||c<0||p<0)return
  if(!force&&simulate(s,p,c,bid,host,focus,cargo).v.includes(0))return pop('Collapse imminent','<p>This plan will end your civilisation. Close this window to revise your vote.</p><button onclick="dlg.close();advance(true)">Accept collapse</button>')
- s=simulate(s,p,c,bid,host,focus,cargo);cargo=null;host=bid=p=c=-1;[220,330,440].forEach((f,i)=>tone(f,i*.16));angle+=.24;render();window.scrollTo(0,0)
+ s=simulate(s,p,c,bid,host,focus,cargo);cargo=null;host=bid=p=c=-1;editionSound(s.log.at(-1));angle+=.24;render();window.scrollTo(0,0)
  if(end(s))celebrate()
  else if(!quick)report()
  else if(s.log.at(-1).found>=0)newsFlash(s.log.at(-1).found)
@@ -997,19 +1191,19 @@ function finish(){
  if(!lost)records=[...new Set([...records,...awards])]
  showFinal(score,lost?[]:awards,lost)
 }
-function rewind(){let l=s.log.slice(0,-1),n=newGame(s.hard);for(let item of l){let i=tracks.findIndex((_,j)=>project(n,j)===item.build),k=event(n).slice(2).findIndex(x=>x.split('|')[0]===item.choice);n=simulate(n,i,k,item.signed??-1,item.host??null,item.focus??null,item.flight??null)}cargo=s.log.at(-1)?.flight||null;focus=s.log.at(-1)?.focus??0;s=n;host=-1;render()}
+function rewind(){let l=s.log.slice(0,-1),n=newGame(s.hard);for(let item of l){let i=tracks.findIndex((_,j)=>project(n,j)===item.build),k=event(n).slice(2).findIndex(x=>x.split('|')[0]===item.choice);n.envoy=item.ally??null;n=simulate(n,i,k,item.signed??-1,item.host??null,item.focus??null,item.flight??null)}cargo=s.log.at(-1)?.flight||null;focus=s.log.at(-1)?.focus??0;n.envoy=s.log.at(-1)?.ally??null;s=n;host=-1;render()}
 function pop(title,html){dlg.className="";dlg.innerHTML='<div class=row><h2>'+title+'</h2><button onclick="dlg.close()">Close</button></div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function help(){pop('Your mandate','<p>Guide Earth from 2000 to 3000 in twenty 50-year turns. If any system reaches zero, civilisation falls.</p><p>Vote on the crisis, then fund one project. Green numbers add points and red numbers spend them. The forecast includes both choices and the cost of keeping society running.</p><p>Every odd project level permanently reduces pressure on its matching system by one, starting next turn. Below 25, a struggling system drains its neighbour. Values cap at 100.</p><p>Every third turn, a delegate can back your response. Their grant arrives immediately. Fund their sector in either of the next two turns to earn Unity and trust. You can also govern independently.</p><p>Choose a research field below the globe. Research runs alongside construction. Each partner host accelerates one field. Open Research for prerequisites and benefits.</p><p>Pick a host or keep the shared project. Specialist nations offer larger bonuses. Open Nations to see the next census and boycott risk.</p><p>Look for a launch window above Earth every third turn from 2050. Deliver cargo by docking or use autopilot. Open Chronicle to replay the illustrated scenes.</p><p>Victory requires all four systems above zero in 3000. Earn 50 points per turn, one per remaining system point and 100 per distinction. Two stars require 1,250, three 1,450, four 1,650 and five 1,850.</p><p>Open the tech tree for projects and victory goals. Drag Earth to explore. Your game saves in this browser.</p><p class=muted>This is speculative fiction. The numbers are game rules, not scientific predictions.</p>')}
 function details(){
  let e=event(s)
- pop('50-year forecast','<p>Ongoing pressure '+cost(drain(s))+'</p><p>Base cost is '+(5+Math.floor(s.t/8)+(s.hard?1:0))+' per system. Projects offset this by up to three points.</p>'+s.v.map((x,i)=>x<25?'<p class=bad>'+names[i]+' below 25 costs '+names[(i+1)%4]+' another 3 points.</p>':'').join('')+'<hr><p>Response '+(c<0?'pending':cost(change(e[c+2])))+'</p><p>Project '+(p<0?'pending':cost(boosts[p]))+'</p><p>Council '+(cost(deal(s,p,c,bid).delta).includes('aria-label')?cost(deal(s,p,c,bid).delta):'No change')+'</p><p>Host and economy '+cost(benefits(s,p,host))+'</p><p>Research '+(discovery(s,focus,host).bonus.some(Boolean)?cost(discovery(s,focus,host).bonus):'No change')+'</p><p>Cargo '+(cargo?cost(freight(s,cargo).delta):'None')+'</p><p>Projected levels</p>'+simulate(s,p,c,bid,host,focus,cargo).v.map((x,i)=>'<p>'+icon(i)+' '+names[i]+' &nbsp; '+s.v[i]+' → '+x+'</p>').join(''))
+ pop('50-year forecast','<p>Ongoing pressure '+cost(drain(s))+'</p><p>Base cost is '+(5+Math.floor(s.t/8)+(s.hard?1:0))+' per system. Projects offset this by up to three points.</p>'+s.v.map((x,i)=>x<25?'<p class=bad>'+names[i]+' below 25 costs '+names[(i+1)%4]+' another 3 points.</p>':'').join('')+'<hr><p>Response '+(c<0?'pending':cost(change(e[c+2])))+'</p><p>Project '+(p<0?'pending':cost(boosts[p]))+'</p><p>Council '+(cost(deal(s,p,c,bid).delta).includes('aria-label')?cost(deal(s,p,c,bid).delta):'No change')+'</p><p>Host and economy '+cost(benefits(s,p,host))+'</p><p>Research '+(discovery(s,focus,host).bonus.some(Boolean)?cost(discovery(s,focus,host).bonus):'No change')+'</p><p>Cargo '+(cargo?cost(freight(s,cargo).delta):'None')+'</p>'+ (stateOffer(s)?'<p>Diplomacy '+cost(stateOffer(s).delta)+'</p>':'')+'<p>Projected levels</p>'+simulate(s,p,c,bid,host,focus,cargo).v.map((x,i)=>'<p>'+icon(i)+' '+names[i]+' &nbsp; '+s.v[i]+' → '+x+'</p>').join(''))
 }
 function tree(){pop('Tech tree',tracks.map((x,i)=>'<div class=entry><div class=row><b>'+x+'</b>'+cost(boosts[i])+'</div><p>'+projects[i].map((a,k)=>k<s.l[i]?'<span class=good>✓ '+a+'</span>':a).join(' › ')+'</p><span class=muted>Levels 1, 3 and 5 reduce '+names[i].toLowerCase()+' costs. At level 5, funding repeats the immediate effect.</span></div>').join('')+'<h2>Distinctions</h2><p>Reach 3000 with the following goals. Each earns 100 extra points.</p>'+[...badges,'United Earth','Shared prosperity','First contact'].map((x,i)=>'<p>'+(records.includes(x)?'★ ':'◇ ')+x+' · '+(i===7?'Complete the Cosmos programme':i===6?'Every nation at 180+ output':i===5?'Every nation at 70+ relations':i===4?'Every system at 65+':tracks[i]+' level 5 and '+names[i]+' at 80+')+'</p>').join(''))}
 function journal(){pop('Chronicle','<button onclick="gallery()">Explore animated scenes</button>'+(s.log.length?chart()+[...s.log].reverse().map(k=>'<div class=entry><small>'+k.year+'</small><h3>'+k.title+'</h3><button onclick="report('+((k.year-2050)/50)+',true)">Replay scene</button><p>'+k.choice+' · '+k.build+'</p>'+(k.found>=0?'<p><em>'+labs[k.found][0]+'</em> · '+labs[k.found][4]+'</p>':k.focus>=0?'<p class=muted>'+areas[k.focus]+' +'+k.gain+'</p>':'')+(k.note?'<p class=good>'+k.note+'</p>':'')+(k.nations?'<p>'+hostName(k.host)+' · '+billions(k.nations)+' · Output '+sumCol(k.nations,1)+'<br>'+route(k.flow)+'</p>':'')+k.v.map((x,i)=>icon(i)+' '+x).join(' &nbsp; ')+'</div>').join(''):'<p>Vera will file the first dispatch when you advance to 2050.</p>'))}
-function settings(){pop('Game options','<p><button onclick="toggleScenes(this)">'+(quick?'Enable illustrated scenes':'Skip illustrated scenes')+'</button></p><button onclick="audio??=new AudioContext();audio.resume();sound=!sound;tone(440);this.textContent=sound?\'Sound on\':\'Sound off\'">'+(sound?'Sound on':'Sound off')+'</button><h3>Start a new campaign</h3><p>This replaces your current timeline. Collected distinctions are kept.</p><div class=tools><button onclick="start(false)">Standard</button><button onclick="start(true)">Hard · lower reserves</button></div><hr><p><a href="https://tg-signal-drift-2089.peppylace32.chatgpt.site">Signal Drift</a> &nbsp; <a href="https://tg-the-last-editor-2089.peppylace32.chatgpt.site">The Last Editor</a></p>')}
-function start(hard){s=newGame(hard);cargo=null;focus=0;host=bid=c=p=-1;dlg.close();render();window.scrollTo(0,0)}
+function settings(){pop('Game options','<p><button onclick="toggleScenes(this)">'+(quick?'Enable illustrated scenes':'Skip illustrated scenes')+'</button></p>'+audioSwitch()+'<h3>Start a new campaign</h3><p>This replaces your current timeline. Collected distinctions are kept.</p><div class=tools><button onclick="start(false)">Standard</button><button onclick="start(true)">Hard · lower reserves</button></div><hr><p><a href="https://honey-badger-labs.github.io/tg-signal-drift/">Signal Drift</a> &nbsp; <a href="https://honey-badger-labs.github.io/tg-the-last-editor/">The Last Editor</a></p>')}
+function start(hard){if(original&&!confirm("Delete both timelines and start over?"))return;original=null;s=newGame(hard);cargo=null;focus=0;host=bid=c=p=-1;dlg.close();render();window.scrollTo(0,0)}
 function pause(){spin=!spin;$('#rotate').textContent=spin?'II':'▶'}
-render();if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause();requestAnimationFrame(animate)
+$('nav').insertAdjacentHTML('afterbegin',audioSwitch());render();if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause();requestAnimationFrame(animate)
 
 function chart(){
  let history=[newGame(s.hard).v,...s.log.map(item=>item.v)]
@@ -1071,5 +1265,6 @@ function summit(){
  return '<section class=country><div class=row><b style="color:'+col+'">'+name+' · '+city+'</b><small class="'+(r<30?'bad':'good')+'">'+status+'</small></div><p class=muted>'+about+'</p><div class=numbers>'+['People (M)','Output','Relations'].map((n,j)=>'<div>'+n+'<br><b>'+rows[i][j]+(done?'':' → '+future[j])+'</b></div>').join('')+'</div>'+(done?'':'<div class="row offer">'+cost(benefits(s,p,i))+'<button class="'+(isHost?'chosen':'')+'" onclick="chooseHost('+i+')">'+(isHost?'Selected':'Host here')+'</button></div>')+'</section>'
  }).join('')+(done?'':'<div class="row offer">'+cost(benefits(s,p,-1))+'<button onclick="chooseHost(-1)">Share project</button></div>')+'<details><summary>How the economy works</summary><p>Figures are fictional. The arrows show your current plan. Each offer shows the net effect if you pick that host.</p><p>A host earns 12 relations. Rivals lose 5, or 10 when their speciality goes elsewhere. A shared project adds 5 for all. Low Unity costs everyone 3 more.</p><p>Below 30 relations, a nation boycotts the next turn, costing 3 Unity unless selected. At 70 or more, it adds one extra point as host. Output of 150 adds two more.</p><p>Power, stability and contracts drive output. At 680 total output, Welfare gains 2. Above 8.5 billion people, the Biosphere loses 2. These effects start the following turn. Migration follows output per person and relations.</p></details>')
 }
+
 
 </script></html>
