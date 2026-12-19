@@ -1,0 +1,11 @@
+// Run with world.js and the usual simulation dependencies.
+const assert=require('node:assert/strict')
+let first=simulate(newGame(),0,0,-1,-1,0)
+assert.equal(first.log[0].legacy,undefined)
+let second=simulate(first,1,0,-1,-1,0)
+assert.deepEqual(second.log[1].legacy,bayEffect())
+assert.deepEqual(second.log[1].sources[8],bayEffect())
+assert.deepEqual(second,simulate(first,1,0,-1,-1,0))
+assert.equal(simulate(second,0,0).log[2].legacy,undefined)
+assert.deepEqual(bayEffect(),[2,0,-1,0])
+console.log('Bay 7 failed charter, 2100 only, deterministic replay passed')

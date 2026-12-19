@@ -161,6 +161,21 @@ dialog.arc{padding:16px;width:min(94vw,480px);max-height:94dvh;background:linear
 <section id=brief></section></main>
 <dialog></dialog>
 <script>
+// Headless simulations without a location use the original campaign.
+// Bay 7 v1. Read only a validated city snapshot and chapter outcomes.
+const bayParam=typeof location==='undefined'?'':new URLSearchParams(location.search).get('bay')||''
+const bayCode=/^1[0-4]{8}[0-2][0-5][0-5][0-3]$/.test(bayParam)?bayParam:''
+const bayBoard=[...bayCode.slice(1,9)].map(Number)
+bayBoard.splice(4,0,5)
+const bayNeed=+bayCode[9],bayStars=+bayCode[10]
+
+const bayEdition=+bayCode[11],bayChair=+bayCode[12]
+function bayEffect(){
+ const delta=[[0,6,0,0],[6,0,0,0],[0,0,0,6],[0,0,-4,0]][bayChair].slice()
+ delta[[0,3,1][bayNeed]]+=bayStars-2
+ delta[2]+=[-2,-1,1,1,2,3][bayEdition]
+ return delta
+}
 const names=['Biosphere','Welfare','Unity','Power'], tracks=['Ecology','Society','AI','Space']
 const projects=[
 ['Rewild corridors','Restore the reefs','Seed rainforests','Cool the oceans','Living cities'],
@@ -210,12 +225,17 @@ function simulate(s,p,c,bid=-1,h=null,f=null,flight=null){
  const regional=h===null?[0,0,0,0]:benefits(s,p,h)
  let {trust,delta,pact,note,signed,verdict}=deal(s,p,c,bid)
  let e=event(s),d=drain(s),a=c<0?[0,0,0,0]:change(e[2+c]),l=s.l.slice()
- let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+(treaty?.delta[i]||0)+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
+ const legacy=bayCode&&s.t===1?bayEffect():null
+ let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+(legacy?.[i]||0)+(treaty?.delta[i]||0)+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
  const data=h===null?{}:economy(s,p,h,v)
  if(p<0||c<0)return {v,...data}
  let entry={signed,verdict,note,year:2050+s.t*50,title:e[0],choice:e[c+2].split('|')[0],build:project(s,p),v}
  if(f!==null)entry.sources=[a,boosts[p],d,delta,regional,rd.bonus,ship?.delta||[0,0,0,0]]
  if(treaty){entry.ally=s.envoy;entry.sources?.push(treaty.delta)}
+ if(legacy){
+  entry.legacy=legacy
+  if(entry.sources){entry.sources[7]??=[0,0,0,0];entry.sources.push(legacy)}
+ }
  if(h!==null)Object.assign(entry,{host:h,...data})
  if(rd){
   data.science=rd.science
@@ -757,13 +777,13 @@ function report(i=s.t-1,replay=false){
  const feature=i===0||i===4||i===9||i===14||i===19||k.found===8
  const credit=scene.headline===k.title?'Vera reports':'Vera reports · '+k.title
  let buttons=replay?'<div class=tools>'+(i?'<button onclick="report('+(i-1)+',true)">Previous</button>':'')+'<button onclick="journal()">Chronicle</button>'+(i+1<s.t?'<button onclick="report('+(i+1)+',true)">Next scene</button>':end(s)?'<button onclick="celebrate()">Finale</button>':'')+'</div>':(ready(s)?'<button class=gold onclick="flightMap()">Fly a cargo mission</button>':'')+'<button class="'+(ready(s)?'skip':'gold')+'" onclick="dlg.close()">Return to Council</button>'
- let extra=(k.sources?'<details><summary>Why the numbers changed</summary>'+k.sources.map((row,j)=>row.some(Boolean)?'<div class="row cause"><span>'+['Your vote','Project','Upkeep','Council','Host & economy','Research','Cargo','Diplomacy'][j]+'</span>'+cost(row)+'</div>':'').join('')+'<p class=muted>Each system stays between 0 and 100.</p></details>':'')+(k.note?'<p>'+k.note+'</p>':'')+(k.flight?'<p>'+ports[k.flight.port][0]+' delivered '+k.flight.units+' units '+cost(freight({orbit:s.log[i-1]?.orbit},k.flight).delta)+'</p>':'')
+ let extra=(k.sources?'<details><summary>Why the numbers changed</summary>'+k.sources.map((row,j)=>row.some(Boolean)?'<div class="row cause"><span>'+['Your vote','Project','Upkeep','Council','Host & economy','Research','Cargo','Diplomacy','Bay 7'][j]+'</span>'+cost(row)+'</div>':'').join('')+'<p class=muted>Each system stays between 0 and 100.</p></details>':'')+(k.note?'<p>'+k.note+'</p>':'')+(k.flight?'<p>'+ports[k.flight.port][0]+' delivered '+k.flight.units+' units '+cost(freight({orbit:s.log[i-1]?.orbit},k.flight).delta)+'</p>':'')
  let science=lab?'<aside><small>Breakthrough · '+lab[0]+'</small><p>'+lab[4]+' '+(i<18?'Council hearing in '+(k.year+50)+'.':'')+'</p></aside>':''
  showScene('Tomorrow Gazette · '+k.year,(feature?illustration(art):k.ally!=null?skyline(k.v,k.ally):'')+'<div class="pad story"><small>'+credit+'</small><h2>'+scene.headline+'</h2><p>'+scene.body+'</p>'+transmission(k)+science+'<div class=muted>'+k.choice+' · '+k.build+(k.host>=0?' in '+nations[k.host][1]:'')+'</div>'+deltas(i)+difference(i)+(Math.min(...k.v)<25&&Math.min(...k.v)>0&&i<19?'<p class=bad>'+explanation(i)+'</p>':'')+extra+(!feature?'<details class=photo ontoggle="if(this.open)this.scrollIntoView({block:\x27center\x27})"><summary>View illustration</summary>'+illustration(art)+'</details>':'')+'</div><div class=actions>'+buttons+'</div>')
 }
 function showFinal(score,awards,lost){
  let tier=lost?-1:ranks.reduce((a,r,i)=>score>=r[0]?i:a,0),title=lost?'Civilisation fell in '+(2000+50*s.t):ranks[tier][1]
- let key='civ5best'+Number(s.hard),best=0
+ let key='civ5best'+Number(s.hard)+(bayCode?'.bay.'+bayCode:''),best=0
  try{best=Number(localStorage[key]||0);if(!lost&&score>best)localStorage[key]=score}catch{}
  let low=s.v.indexOf(Math.min(...s.v)),high=s.v.indexOf(Math.max(...s.v)),total=s.v.reduce((x,y)=>x+y)
  let recap=lost?names[low]+' reached zero. '+explanation(s.t-1)+'Rewind and protect '+names[low]+' first.':'You carried humanity through 1,000 years. '+names[high]+' led at '+s.v[high]+'. '+(s.v[low]===s.v[high]?'All four systems finished level.':names[low]+' finished at '+s.v[low]+'.')+contactEnding(s)+leagueEnd(s)
@@ -1127,12 +1147,76 @@ function skyline(v,fleet){
 }
 
 </script><script>
+function bayMap(board,selected=-1,latest=-1,festival=false){
+ let svg='<svg style="width:100%;height:auto;display:block;border-radius:12px" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#302855"/><stop offset=".43" stop-color="#b46884"/><stop offset=".66" stop-color="#f9a577"/><stop offset="1" stop-color="#193e5c"/></linearGradient><linearGradient id="bay" x2="0" y2="1"><stop stop-color="#547e92"/><stop offset="1" stop-color="#09273f"/></linearGradient></defs>'
+ const path=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const group=(x,y,body,cls='')=>'<g transform="translate('+x+' '+y+')"><g class="'+cls+'">'+body+'</g></g>'
+ function block(x,y,w,d,h,top,left,right){
+  return group(x,y,path('M-'+w+' 0L0 '+d+'V'+(d-h)+'L-'+w+' -'+h+'Z',left)+path('M'+w+' 0L0 '+d+'V'+(d-h)+'L'+w+' -'+h+'Z',right)+path('M-'+w+' -'+h+'l'+w+' -'+d+' '+w+' '+d+' -'+w+' '+d+'Z',top))
+ }
+ const tree=(x,y,s=1)=>group(x,y,'<g transform="scale('+s+')">'+path('M0 0V-18','none','#4c3744',4)+dot(0,-19,11,'#176866')+dot(-3,-23,9,'#40b589')+dot(-6,-25,5,'#a5df8a')+'</g>')
+ function tower(x,y,h,w=19){
+  let b=block(x,y,w,w/2,h,'#ffdea2','#bf7972','#493e65')
+  for(let j=7;j<h-3;j+=10)for(let i=4;i<w-1;i+=6)b+=dot(i,w/2-i/2-j,1.9,(i+j)%7?'#ffdb85':'#76639b')+dot(-i,w/2-i/2-j,1.8,'#ffe8bb')
+  return b+block(x,y-h,w*.55,w*.28,4,'#fff0bb','#e39e72','#74536a')
+ }
+ svg+='<rect width="720" height="450" fill="url(#sky)"/>'
+ for(let i=0;i<66;i++)svg+=dot(i*137%720,i*i*13%107,1,'#ffefda99')
+ svg+=dot(560,94,65,'#ffca7744')+dot(560,94,49,'#ffe0a4')
+ for(let i=0;i<2;i++){
+  let ridge='M0 185'
+  for(let j=0;j<=720;j+=20)ridge+='L'+j+' '+(115+i*21+17*Math.sin(j*.026+i)+6*Math.sin(j*.11))
+  svg+=path(ridge+'V200H0Z',i?'#49385d':'#774c70')
+ }
+ for(let i=0;i<53;i++){
+  let x=i*14,h=12+i*i*7%54
+  svg+=path('M'+x+' 193v-'+h+'h13v'+h,'#302e51')
+  for(let j=6;j<h-4;j+=9)svg+=dot(x+4,193-j,1.2,'#ffc786')
+ }
+ svg+='<rect y="185" width="720" height="265" fill="url(#bay)"/>'
+ for(let i=0;i<170;i++)svg+=path('M'+(i*173%720)+' '+(191+i*i*3%258)+'h'+(4+i%28),'none','#9eeaff44',1.6)
+ svg+=group(0,351,path('M0 0h32l-7 7H6Z','#ffd582')+path('M14 -3v-23L28 -3Z','#fff2c6'),'ferry')
+ for(const p of [0,1,3,2,4,6,5,7,8]){
+  const x=360+(p%3-Math.floor(p/3))*111,y=139+(p%3+Math.floor(p/3))*55,k=board[p]
+  let b=block(0,0,108,54,16,p===selected?'#f6cc75':k<0?'#668774':k===0?'#51c0bd':'#83b777','#295667','#18354f')
+  b+=path('M-96 -16L0 -64 96 -16 0 32Z','none',p===selected?'#fff5be':'#e7edb877',3)
+  if(k<0)b+=tree(-47,-12,.68)+tree(44,-20,.8)
+  if(k===0){
+   for(let i=0;i<4;i++)b+=path('M-42 '+(-22+i*8)+'q12 6 24 0t24 0t24 0','none','#b9ffe5',3)
+   b+=tree(-48,-25)+tree(35,-32)+tree(49,-18,.76)+tree(5,13,.68)
+  }
+  if(k===1){
+   for(let j=0;j<3;j++)for(let i=0;i<3;i++)b+=block((i-j)*25,-39+(i+j)*12,23,11,8,'#445da8','#213c70','#162440')+path('M'+((i-j)*25-11)+' '+(-52+(i+j)*12)+'l22 11m0 -11l-22 11','none','#88dcff',1.6)
+  }
+  if(k===2)b+=block(-12,-13,46,23,25,'#e87b56','#fff2bc','#85435c')+block(15,-24,11,5,48,'#ffe0a2','#d39163','#80455b')+block(23,1,17,8,13,'#ffce69','#97475b','#452e50')+tree(-58,-8)
+  if(k===3)for(let i=0;i<4;i++)for(let j=0;j<4;j++)b+=tree((j-i)*20,-44+(j+i)*10,.8+(i+j)%3*.19)+dot((j-i)*20,-62+(j+i)*10,3,'#ffab52')
+  if(k===4)b+=tower(-22,-20,63)+tower(17,-16,85)+tree(-47,-4)+tree(33,4)
+  if(k===5)b+=tower(-18,-20,76,25)+tower(20,-15,45)+block(-4,0,34,16,15,'#feaa61','#fbe4aa','#ac5962')+tree(-52,-12)+tree(42,-11)+dot(-18,-107,4,'#fff5b7')
+  svg+=group(x,y,b,p===latest?'rise':'')
+ }
+ if(festival)for(let j=0;j<5;j++){
+  let sparks=''
+  for(let i=0;i<20;i++)sparks+=dot(Math.sin(i*.314)*46,Math.cos(i*.314)*46,3,['#ffdf73','#acffee','#ff89cb'][i%3])
+  svg+=group(75+j*143,55+j%2*50,sparks,'fire f'+j)
+ }
+ return svg+'</svg>'
+}
+
+const baySave=bayCode?'civ3000.bay.'+bayCode:'civ3000'
+function bayRecord(){
+ const arrived=s.t>=2
+ const who=['The medics open a clinic in the market.','The growers bring seed from the domes.','The pilots fly a new power relay into orbit.','The domes fall silent. The charter failed.'][bayChair]
+ const edition=['The correction','The empty studio','The white edition','The accidental festival','The record keeper','The last editor'][bayEdition]
+ const tag=s.t===20?'3000 · The city that started it':arrived?'2100 · Bay 7 archive':'Bay 7 · Due in 2100'
+ return '<details style="margin:12px 0;padding:12px;border:1px solid #83ead966;border-radius:14px" '+(s.t===0||s.t===20?'open':'')+'><summary style="color:#93ebda;cursor:pointer">'+tag+'</summary>'+bayMap(bayBoard,-1,-1,s.t===20)+'<p>2058 · '+bayStars+'/5 stars · '+['Water','Power','Jobs'][bayNeed]+' set the score.<br>2089 · '+edition+'<br>2100 · '+who+'</p><p>Bay 7 contribution before limits</p>'+cost(bayEffect())+'<p>'+(s.t===20?'A schoolchild traces the old market square on a map. Nine hundred and forty-two years later, the streets still bear your handwriting.':'This timeline has a separate save. Bookmark the page to return.')+'</p></details>'
+}
 const $=q=>document.querySelector(q),dlg=$('dialog'),colors=['#82dc94','#ff9d88','#a3b5ff','#ffd17b']
 let original=null,focus=0,host=-1,bid=-1,s=newGame(),p=-1,c=-1,records=[],sound=false,audio
-try{({original=null,s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage.civ3000)||{s,p,c,records})}catch{}
+try{({original=null,s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage[baySave])||{s,p,c,records})}catch{}
 const icons=['M20 3C18 7 2 2 4 15Q7 23 16 18Q22 14 20 3ZM3 21L15 10','M12 21L4 13C-3 5 8 0 12 7C16 0 27 5 20 13Z','M5 20L12 5L19 20ZM9 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M2 19h6 M16 19h6','M14 2L4 14H11L10 22L20 9H13Z']
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="'+colors[i]+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+icons[i]+'"/></svg>'}
-function save(){try{localStorage.civ3000=JSON.stringify({original,s,p,c,records,cargo,focus,host,bid})}catch{}}
+function save(){try{localStorage[baySave]=JSON.stringify({original,s,p,c,records,cargo,focus,host,bid})}catch{}}
 function tone(f,t=0){if(!sound)return;let o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+t;o.connect(g);g.connect(audio.destination);o.frequency.value=f;g.gain.setValueAtTime(.08,start);g.gain.exponentialRampToValueAtTime(.0001,start+.8);o.start(start);o.stop(start+.8)}
 function sign(v){return v>0?'+'+v:String(v)}
 function cost(d){return '<span class=cost>'+d.map((v,i)=>v?'<span title="'+names[i]+' '+sign(v)+'" aria-label="'+names[i]+' '+sign(v)+'" class="'+(v<0?'bad':'good')+'">'+icon(i)+sign(v)+'</span>':'').join('')+'</span>'}
@@ -1160,6 +1244,10 @@ function render(){
  $('#brief').innerHTML='<div class=row><span class=tag>◆ '+(hearing(s)>=0?'Discovery hearing':'Council session')+'</span><button class=muted style="padding:5px 9px" onclick="details()">Forecast</button></div><h2>'+e[0]+'</h2><p>'+e[1]+'</p><div class=label><b>1 &nbsp; Choose a response</b></div>'+e.slice(2).map((x,i)=>'<button aria-pressed="'+(c===i)+'" class="action '+(c===i?'chosen':'')+'" onclick="selectMove(false,'+i+',this)">'+x.split('|')[0]+cost(change(x))+'</button>').join('')+'<div class="row label"><b>2 &nbsp; Fund one project</b><button class=muted style="padding:4px 8px" onclick="tree()">Tech tree</button></div><div class=grid>'+tracks.map((x,i)=>'<button aria-pressed="'+(p===i)+'" class="'+(p===i?'chosen':'')+'" onclick="selectMove(true,'+i+',this)"><small style="color:'+colors[i]+'">'+x+' · '+s.l[i]+'/5</small>'+project(s,i)+'</button>').join('')+'</div><div id=hosts></div><div id=sciencePreview></div><div id=pledge></div><div id=treaties>'+embassyPanel()+'</div><div id=forecast></div><button class=gold id=go onclick="advance()"></button>'
  }
  if(s.flow&&s.flow[2])$('#wire').innerHTML+=' <span class="muted">'+route(s.flow)+'</span>'
+ if(bayCode){
+  $('#brief').insertAdjacentHTML('afterbegin',bayRecord())
+  if(t===1)$('#wire').insertAdjacentHTML('afterbegin','<p>Bay 7 is included in the 2100 forecast. '+cost(bayEffect())+'</p>')
+ }
  forecast();save();draw()
 }
 function selectMove(proj,i,btn){
