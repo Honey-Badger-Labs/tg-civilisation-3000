@@ -16,3 +16,6 @@ The originals directory holds the source artwork. To regenerate the image tiles 
 
 Vera and D.O.T. follow the Ndlovu family from a 2058 recording to the 3000 finale. Plot 1, the Council outcome and historical biosphere and welfare values shape their dialogue. The archive reconstructs scenes from the current timeline without writing new save data. Keep the studio component in sync with tg-arcade/dist/sustaincity/studio.js. Rebuild with `node bundle.cjs` and test with `bash check.sh`.
 Studio portraits are local copies of Tomorrow Gazette Archive’s telegraph desk WebPs, 480px, commit 26e9090d6a5e93616c08610aeba95b88b8e9763e.
+
+### Studio playback
+Listen uses local English speech synthesis on demand. The voices depend on the device. Manual captions always work. Ask D.O.T. opens a contextual sidebar in the dialogue and preserves the line you were on. The listening portraits use the 480px vera-portrait and dot-portrait files from the same public archive. Keep the common GazetteStudio class in sync across both games.
