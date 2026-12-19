@@ -1,9 +1,73 @@
+function bayMap(board,selected=-1,latest=-1,festival=false){
+ let svg='<svg style="width:100%;height:auto;display:block;border-radius:12px" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#302855"/><stop offset=".43" stop-color="#b46884"/><stop offset=".66" stop-color="#f9a577"/><stop offset="1" stop-color="#193e5c"/></linearGradient><linearGradient id="bay" x2="0" y2="1"><stop stop-color="#547e92"/><stop offset="1" stop-color="#09273f"/></linearGradient></defs>'
+ const path=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const group=(x,y,body,cls='')=>'<g transform="translate('+x+' '+y+')"><g class="'+cls+'">'+body+'</g></g>'
+ function block(x,y,w,d,h,top,left,right){
+  return group(x,y,path('M-'+w+' 0L0 '+d+'V'+(d-h)+'L-'+w+' -'+h+'Z',left)+path('M'+w+' 0L0 '+d+'V'+(d-h)+'L'+w+' -'+h+'Z',right)+path('M-'+w+' -'+h+'l'+w+' -'+d+' '+w+' '+d+' -'+w+' '+d+'Z',top))
+ }
+ const tree=(x,y,s=1)=>group(x,y,'<g transform="scale('+s+')">'+path('M0 0V-18','none','#4c3744',4)+dot(0,-19,11,'#176866')+dot(-3,-23,9,'#40b589')+dot(-6,-25,5,'#a5df8a')+'</g>')
+ function tower(x,y,h,w=19){
+  let b=block(x,y,w,w/2,h,'#ffdea2','#bf7972','#493e65')
+  for(let j=7;j<h-3;j+=10)for(let i=4;i<w-1;i+=6)b+=dot(i,w/2-i/2-j,1.9,(i+j)%7?'#ffdb85':'#76639b')+dot(-i,w/2-i/2-j,1.8,'#ffe8bb')
+  return b+block(x,y-h,w*.55,w*.28,4,'#fff0bb','#e39e72','#74536a')
+ }
+ svg+='<rect width="720" height="450" fill="url(#sky)"/>'
+ for(let i=0;i<66;i++)svg+=dot(i*137%720,i*i*13%107,1,'#ffefda99')
+ svg+=dot(560,94,65,'#ffca7744')+dot(560,94,49,'#ffe0a4')
+ for(let i=0;i<2;i++){
+  let ridge='M0 185'
+  for(let j=0;j<=720;j+=20)ridge+='L'+j+' '+(115+i*21+17*Math.sin(j*.026+i)+6*Math.sin(j*.11))
+  svg+=path(ridge+'V200H0Z',i?'#49385d':'#774c70')
+ }
+ for(let i=0;i<53;i++){
+  let x=i*14,h=12+i*i*7%54
+  svg+=path('M'+x+' 193v-'+h+'h13v'+h,'#302e51')
+  for(let j=6;j<h-4;j+=9)svg+=dot(x+4,193-j,1.2,'#ffc786')
+ }
+ svg+='<rect y="185" width="720" height="265" fill="url(#bay)"/>'
+ for(let i=0;i<170;i++)svg+=path('M'+(i*173%720)+' '+(191+i*i*3%258)+'h'+(4+i%28),'none','#9eeaff44',1.6)
+ svg+=group(0,351,path('M0 0h32l-7 7H6Z','#ffd582')+path('M14 -3v-23L28 -3Z','#fff2c6'),'ferry')
+ for(const p of [0,1,3,2,4,6,5,7,8]){
+  const x=360+(p%3-Math.floor(p/3))*111,y=139+(p%3+Math.floor(p/3))*55,k=board[p]
+  let b=block(0,0,108,54,16,p===selected?'#f6cc75':k<0?'#668774':k===0?'#51c0bd':'#83b777','#295667','#18354f')
+  b+=path('M-96 -16L0 -64 96 -16 0 32Z','none',p===selected?'#fff5be':'#e7edb877',3)
+  if(k<0)b+=tree(-47,-12,.68)+tree(44,-20,.8)
+  if(k===0){
+   for(let i=0;i<4;i++)b+=path('M-42 '+(-22+i*8)+'q12 6 24 0t24 0t24 0','none','#b9ffe5',3)
+   b+=tree(-48,-25)+tree(35,-32)+tree(49,-18,.76)+tree(5,13,.68)
+  }
+  if(k===1){
+   for(let j=0;j<3;j++)for(let i=0;i<3;i++)b+=block((i-j)*25,-39+(i+j)*12,23,11,8,'#445da8','#213c70','#162440')+path('M'+((i-j)*25-11)+' '+(-52+(i+j)*12)+'l22 11m0 -11l-22 11','none','#88dcff',1.6)
+  }
+  if(k===2)b+=block(-12,-13,46,23,25,'#e87b56','#fff2bc','#85435c')+block(15,-24,11,5,48,'#ffe0a2','#d39163','#80455b')+block(23,1,17,8,13,'#ffce69','#97475b','#452e50')+tree(-58,-8)
+  if(k===3)for(let i=0;i<4;i++)for(let j=0;j<4;j++)b+=tree((j-i)*20,-44+(j+i)*10,.8+(i+j)%3*.19)+dot((j-i)*20,-62+(j+i)*10,3,'#ffab52')
+  if(k===4)b+=tower(-22,-20,63)+tower(17,-16,85)+tree(-47,-4)+tree(33,4)
+  if(k===5)b+=tower(-18,-20,76,25)+tower(20,-15,45)+block(-4,0,34,16,15,'#feaa61','#fbe4aa','#ac5962')+tree(-52,-12)+tree(42,-11)+dot(-18,-107,4,'#fff5b7')
+  svg+=group(x,y,b,p===latest?'rise':'')
+ }
+ if(festival)for(let j=0;j<5;j++){
+  let sparks=''
+  for(let i=0;i<20;i++)sparks+=dot(Math.sin(i*.314)*46,Math.cos(i*.314)*46,3,['#ffdf73','#acffee','#ff89cb'][i%3])
+  svg+=group(75+j*143,55+j%2*50,sparks,'fire f'+j)
+ }
+ return svg+'</svg>'
+}
+
+const baySave=bayCode?'civ3000.bay.'+bayCode:'civ3000'
+function bayRecord(){
+ const arrived=s.t>=2
+ const who=['The medics open a clinic in the market.','The growers bring seed from the domes.','The pilots fly a new power relay into orbit.','The domes fall silent. The charter failed.'][bayChair]
+ const edition=['The correction','The empty studio','The white edition','The accidental festival','The record keeper','The last editor'][bayEdition]
+ const tag=s.t===20?'3000 · The city that started it':arrived?'2100 · Bay 7 archive':'Bay 7 · Due in 2100'
+ return '<details style="margin:12px 0;padding:12px;border:1px solid #83ead966;border-radius:14px" '+(s.t===0||s.t===20?'open':'')+'><summary style="color:#93ebda;cursor:pointer">'+tag+'</summary>'+bayMap(bayBoard,-1,-1,s.t===20)+'<p>2058 · '+bayStars+'/5 stars · '+['Water','Power','Jobs'][bayNeed]+' set the score.<br>2089 · '+edition+'<br>2100 · '+who+'</p><p>Bay 7 contribution before limits</p>'+cost(bayEffect())+'<p>'+(s.t===20?'A schoolchild traces the old market square on a map. Nine hundred and forty-two years later, the streets still bear your handwriting.':'This timeline has a separate save. Bookmark the page to return.')+'</p></details>'
+}
 const $=q=>document.querySelector(q),dlg=$('dialog'),colors=['#82dc94','#ff9d88','#a3b5ff','#ffd17b']
 let original=null,focus=0,host=-1,bid=-1,s=newGame(),p=-1,c=-1,records=[],sound=false,audio
-try{({original=null,s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage.civ3000)||{s,p,c,records})}catch{}
+try{({original=null,s,p,c,records,cargo=null,focus=0,host=-1,bid=-1}=JSON.parse(localStorage[baySave])||{s,p,c,records})}catch{}
 const icons=['M20 3C18 7 2 2 4 15Q7 23 16 18Q22 14 20 3ZM3 21L15 10','M12 21L4 13C-3 5 8 0 12 7C16 0 27 5 20 13Z','M5 20L12 5L19 20ZM9 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M2 19h6 M16 19h6','M14 2L4 14H11L10 22L20 9H13Z']
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="'+colors[i]+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+icons[i]+'"/></svg>'}
-function save(){try{localStorage.civ3000=JSON.stringify({original,s,p,c,records,cargo,focus,host,bid})}catch{}}
+function save(){try{localStorage[baySave]=JSON.stringify({original,s,p,c,records,cargo,focus,host,bid})}catch{}}
 function tone(f,t=0){if(!sound)return;let o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+t;o.connect(g);g.connect(audio.destination);o.frequency.value=f;g.gain.setValueAtTime(.08,start);g.gain.exponentialRampToValueAtTime(.0001,start+.8);o.start(start);o.stop(start+.8)}
 function sign(v){return v>0?'+'+v:String(v)}
 function cost(d){return '<span class=cost>'+d.map((v,i)=>v?'<span title="'+names[i]+' '+sign(v)+'" aria-label="'+names[i]+' '+sign(v)+'" class="'+(v<0?'bad':'good')+'">'+icon(i)+sign(v)+'</span>':'').join('')+'</span>'}
@@ -31,6 +95,10 @@ function render(){
  $('#brief').innerHTML='<div class=row><span class=tag>◆ '+(hearing(s)>=0?'Discovery hearing':'Council session')+'</span><button class=muted style="padding:5px 9px" onclick="details()">Forecast</button></div><h2>'+e[0]+'</h2><p>'+e[1]+'</p><div class=label><b>1 &nbsp; Choose a response</b></div>'+e.slice(2).map((x,i)=>'<button aria-pressed="'+(c===i)+'" class="action '+(c===i?'chosen':'')+'" onclick="selectMove(false,'+i+',this)">'+x.split('|')[0]+cost(change(x))+'</button>').join('')+'<div class="row label"><b>2 &nbsp; Fund one project</b><button class=muted style="padding:4px 8px" onclick="tree()">Tech tree</button></div><div class=grid>'+tracks.map((x,i)=>'<button aria-pressed="'+(p===i)+'" class="'+(p===i?'chosen':'')+'" onclick="selectMove(true,'+i+',this)"><small style="color:'+colors[i]+'">'+x+' · '+s.l[i]+'/5</small>'+project(s,i)+'</button>').join('')+'</div><div id=hosts></div><div id=sciencePreview></div><div id=pledge></div><div id=treaties>'+embassyPanel()+'</div><div id=forecast></div><button class=gold id=go onclick="advance()"></button>'
  }
  if(s.flow&&s.flow[2])$('#wire').innerHTML+=' <span class="muted">'+route(s.flow)+'</span>'
+ if(bayCode){
+  $('#brief').insertAdjacentHTML('afterbegin',bayRecord())
+  if(t===1)$('#wire').insertAdjacentHTML('afterbegin','<p>Bay 7 is included in the 2100 forecast. '+cost(bayEffect())+'</p>')
+ }
  forecast();save();draw()
 }
 function selectMove(proj,i,btn){

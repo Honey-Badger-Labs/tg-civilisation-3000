@@ -8,3 +8,4 @@ cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js
 (echo 'const matchMedia=()=>({}),customElements={define(){}},HTMLElement=class{};'; cat dist/stories.js dist/motion.js motion-test.cjs) | node
 cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js dist/council.js dist/timeline.js dist/arcade.js timeline-test.cjs | node
 cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js dist/council.js dist/timeline.js dist/futures.js future-test.cjs | node
+(echo "const location={search:'?bay=1012340120453'};"; cat dist/stories.js dist/flight.js dist/science.js dist/nations.js dist/world.js dist/council.js bay-test.cjs) | node

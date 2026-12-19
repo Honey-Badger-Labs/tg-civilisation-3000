@@ -1,3 +1,18 @@
+// Headless simulations without a location use the original campaign.
+// Bay 7 v1. Read only a validated city snapshot and chapter outcomes.
+const bayParam=typeof location==='undefined'?'':new URLSearchParams(location.search).get('bay')||''
+const bayCode=/^1[0-4]{8}[0-2][0-5][0-5][0-3]$/.test(bayParam)?bayParam:''
+const bayBoard=[...bayCode.slice(1,9)].map(Number)
+bayBoard.splice(4,0,5)
+const bayNeed=+bayCode[9],bayStars=+bayCode[10]
+
+const bayEdition=+bayCode[11],bayChair=+bayCode[12]
+function bayEffect(){
+ const delta=[[0,6,0,0],[6,0,0,0],[0,0,0,6],[0,0,-4,0]][bayChair].slice()
+ delta[[0,3,1][bayNeed]]+=bayStars-2
+ delta[2]+=[-2,-1,1,1,2,3][bayEdition]
+ return delta
+}
 const names=['Biosphere','Welfare','Unity','Power'], tracks=['Ecology','Society','AI','Space']
 const projects=[
 ['Rewild corridors','Restore the reefs','Seed rainforests','Cool the oceans','Living cities'],
@@ -47,12 +62,17 @@ function simulate(s,p,c,bid=-1,h=null,f=null,flight=null){
  const regional=h===null?[0,0,0,0]:benefits(s,p,h)
  let {trust,delta,pact,note,signed,verdict}=deal(s,p,c,bid)
  let e=event(s),d=drain(s),a=c<0?[0,0,0,0]:change(e[2+c]),l=s.l.slice()
- let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+(treaty?.delta[i]||0)+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
+ const legacy=bayCode&&s.t===1?bayEffect():null
+ let v=s.v.map((v,i)=>Math.max(0,Math.min(100,v+(legacy?.[i]||0)+(treaty?.delta[i]||0)+d[i]+a[i]+delta[i]+regional[i]+(ship?ship.delta[i]:0)+(rd?rd.bonus[i]:0)+(p<0?0:boosts[p][i]))))
  const data=h===null?{}:economy(s,p,h,v)
  if(p<0||c<0)return {v,...data}
  let entry={signed,verdict,note,year:2050+s.t*50,title:e[0],choice:e[c+2].split('|')[0],build:project(s,p),v}
  if(f!==null)entry.sources=[a,boosts[p],d,delta,regional,rd.bonus,ship?.delta||[0,0,0,0]]
  if(treaty){entry.ally=s.envoy;entry.sources?.push(treaty.delta)}
+ if(legacy){
+  entry.legacy=legacy
+  if(entry.sources){entry.sources[7]??=[0,0,0,0];entry.sources.push(legacy)}
+ }
  if(h!==null)Object.assign(entry,{host:h,...data})
  if(rd){
   data.science=rd.science
