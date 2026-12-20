@@ -1,5 +1,7 @@
 # Civilisation 3000
 
+[Vision, roadmap and contributor guide](docs/arcade/README.md)
+
 A Tomorrow Gazette game. Lead humanity through twenty Council votes from 2000 to 3000. This snapshot includes V7, the living Earth timeline, illustrated dispatches and orbital trade.
 
 ## Run locally
