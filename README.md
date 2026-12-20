@@ -19,3 +19,7 @@ Studio portraits are local copies of Tomorrow Gazette Archive’s telegraph desk
 
 ### Studio playback
 Listen uses local English speech synthesis on demand. The voices depend on the device. Manual captions always work. Ask D.O.T. opens a contextual sidebar in the dialogue and preserves the line you were on. The listening portraits use the 480px vera-portrait and dot-portrait files from the same public archive. Keep the common GazetteStudio class in sync across both games.
+
+### Rocket Post · Gazette radio
+
+The studio's original voices button opens a captioned mini-game. The device reader is separate and reads dynamic story text. Nine local 24 kHz mono WAV excerpts from the Gazette’s Episode 3 TV review mix (Mail by Missile) include Vera and D.O.T.’s approved character voices. Music includes “Waunobe March” by Kevin MacLeod (https://incompetech.com/), edited, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Keep credits with the game. The time-travel story is fictional. Launches have no timer, no account and no effect on the parent save. Keep RocketPost in sync across both studio scripts.
